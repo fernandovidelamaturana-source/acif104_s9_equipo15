@@ -1,0 +1,114 @@
+{
+  "proyecto": "Cuidemonos_IA",
+  "archivo_fuente": "MSHA_accidentes_mineria_metalica_no_metalica_2022_2025.csv",
+  "total_registros_originales": 15061,
+  "columnas_originales": 41,
+  "columnas_originales_nombres": [
+    "MINE_ID",
+    "OPERATOR_NAME",
+    "DOCUMENT_NO",
+    "SUBUNIT_CD",
+    "SUBUNIT",
+    "ACCIDENT_DT",
+    "CAL_YR",
+    "CAL_QTR",
+    "FISCAL_YR",
+    "FISCAL_QTR",
+    "ACCIDENT_TIME",
+    "DEGREE_INJURY_CD",
+    "DEGREE_INJURY",
+    "FIPS_STATE_CD",
+    "MINING_EQUIP_CD",
+    "MINING_EQUIP",
+    "EQUIP_MFR_CD",
+    "SHIFT_BEGIN_TIME",
+    "CLASSIFICATION_CD",
+    "CLASSIFICATION",
+    "ACCIDENT_TYPE_CD",
+    "ACCIDENT_TYPE",
+    "NO_INJURIES",
+    "TOT_EXPER",
+    "MINE_EXPER",
+    "JOB_EXPER",
+    "OCCUPATION_CD",
+    "OCCUPATION",
+    "ACTIVITY_CD",
+    "ACTIVITY",
+    "INJURY_SOURCE_CD",
+    "INJURY_SOURCE",
+    "NATURE_INJURY_CD",
+    "NATURE_INJURY",
+    "INJ_BODY_PART_CD",
+    "INJ_BODY_PART",
+    "SCHEDULE_CHARGE",
+    "DAYS_RESTRICT",
+    "DAYS_LOST",
+    "TRANS_TERM",
+    "COAL_METAL_IND"
+  ],
+  "politica_test": "2025 ya fue evaluado; no utilizar para nuevas decisiones de modelado",
+  "objetivo_original": "CLASSIFICATION",
+  "objetivo_modelado": "Y_MODELO",
+  "anios_por_particion": {
+    "train": [
+      2022,
+      2023
+    ],
+    "val": [
+      2024
+    ],
+    "test": [
+      2025
+    ]
+  },
+  "filas_por_particion": {
+    "train": 7619,
+    "val": 3828,
+    "test": 3614
+  },
+  "variables_predictoras": [
+    "ACTIVITY",
+    "SUBUNIT",
+    "MINING_EQUIP",
+    "TRIMESTRE"
+  ],
+  "variables_excluidas_explicacion": {
+    "DEGREE_INJURY / DAYS_LOST / DAYS_RESTRICT": "Resultados posteriores al accidente; fuga de información",
+    "ACCIDENT_TYPE / INJURY_SOURCE / NATURE_INJURY / INJ_BODY_PART": "Información posterior al accidente o estrechamente ligada al resultado",
+    "TOT_EXPER / MINE_EXPER / JOB_EXPER": "Experiencia del trabajador accidentado, no promedio de cuadrilla",
+    "MINE_ID / OPERATOR_NAME / FIPS_STATE_CD": "Identificadores/contexto estadounidense que no se generaliza directamente a faenas chilenas",
+    "CAL_YR / FISCAL_YR": "No se emplea el año histórico para evitar una extrapolación sin soporte a nuevas fechas"
+  },
+  "umbral_clase_frecuente_train": 80,
+  "clases_frecuentes_train": [
+    "DISORDERS (PHYSICAL AGENTS)",
+    "DISORDERS (REPEATED TRAUMA)",
+    "FIRE",
+    "HANDLING OF MATERIALS",
+    "HANDTOOLS (NONPOWERED)",
+    "HOISTING",
+    "MACHINERY",
+    "OTHER",
+    "POWERED HAULAGE",
+    "SLIP OR FALL OF PERSON",
+    "STEPPING OR KNEELING ON OBJECT"
+  ],
+  "mapa_clases": {
+    "DISORDERS (PHYSICAL AGENTS)": 0,
+    "DISORDERS (REPEATED TRAUMA)": 1,
+    "FIRE": 2,
+    "HANDLING OF MATERIALS": 3,
+    "HANDTOOLS (NONPOWERED)": 4,
+    "HOISTING": 5,
+    "MACHINERY": 6,
+    "OTHER": 7,
+    "OTRAS_CLASIFICACIONES_POCO_FRECUENTES": 8,
+    "POWERED HAULAGE": 9,
+    "SLIP OR FALL OF PERSON": 10,
+    "STEPPING OR KNEELING ON OBJECT": 11
+  },
+  "features_resultantes": 146,
+  "sklearn_version": "1.5.1",
+  "limitacion": "Clasificación entre accidentes reportados; NO probabilidad absoluta de accidente por tarea.",
+  "nota": "No se entrenan modelos ni se aplica balanceo. El test 2025 ya fue utilizado en evaluación final: no reoptimizar usando sus resultados."
+}

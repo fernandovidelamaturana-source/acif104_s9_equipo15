@@ -1,0 +1,59 @@
+# Archivos del sistema macOS
+.DS_Store
+.AppleDouble
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Credenciales y configuraciones privadas
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Configuracion local de editores
+.vscode/
+.idea/
+
+# Borradores y versiones anteriores
+/borrador*/
+
+# Archivos comprimidos
+*.zip
+*.rar
+*.7z
+
+# Informes anteriores
+/*.pdf
+/*.docx
+/*.pptx
+
+# Base de datos original de gran tamano
+/Data Set/Accidents.txt
+
+# Registros temporales
+*.log
+
+# Archivos temporales de Microsoft Office
+~$*
+
+# Archivos temporales adicionales
+*.tmp
+*.bak
+
+# Datos individuales reservados hasta verificar redistribucion
+/Data Set/*.csv
+/Entregable/salidas/02_preprocesamiento/registros_*.csv
+
+# Notebook pendiente de revision de salidas
+*.ipynb

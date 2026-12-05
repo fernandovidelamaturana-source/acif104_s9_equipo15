@@ -1,0 +1,147 @@
+﻿caracteristica,grupo,valor_codificado,contribucion_shap,valor_absoluto
+categoricas__ACTIVITY_Machine maintenance,ACTIVITY,1.0,1.5956455034359964,1.5956455034359964
+categoricas__MINING_EQUIP_NO_INFORMADO,MINING_EQUIP,0.0,-0.6008239786316505,0.6008239786316505
+categoricas__ACTIVITY_Handling supplies or material,ACTIVITY,0.0,-0.45021467826991346,0.45021467826991346
+categoricas__ACTIVITY_NO_INFORMADO,ACTIVITY,0.0,0.12640640820028778,0.12640640820028778
+categoricas__ACTIVITY_Getting on or off equipment,ACTIVITY,0.0,-0.09048719462267675,0.09048719462267675
+"categoricas__MINING_EQUIP_Conveyor, Belt feeder, Stage loader, Hopper shaker, Belt structure",MINING_EQUIP,1.0,0.08986325642372732,0.08986325642372732
+categoricas__SUBUNIT_MILL OPERATION/PREPARATION PLANT,SUBUNIT,0.0,-0.06380497121009089,0.06380497121009089
+"categoricas__ACTIVITY_Walking, Running",ACTIVITY,0.0,0.054839367362117794,0.054839367362117794
+categoricas__SUBUNIT_UNDERGROUND,SUBUNIT,0.0,0.0539111366767082,0.0539111366767082
+categoricas__TRIMESTRE_T1,TRIMESTRE,0.0,-0.041729586320166955,0.041729586320166955
+categoricas__ACTIVITY_Haulage or Dump truck,ACTIVITY,0.0,0.041214293932407706,0.041214293932407706
+"categoricas__ACTIVITY_Handling coal, Rock, Ore",ACTIVITY,0.0,-0.03819834668164944,0.03819834668164944
+categoricas__MINING_EQUIP_Hand tools (powered),MINING_EQUIP,0.0,0.03234863950071151,0.03234863950071151
+categoricas__MINING_EQUIP_Ore haulage trucks - off highway trucks,MINING_EQUIP,0.0,-0.030678189028866196,0.030678189028866196
+categoricas__ACTIVITY_Hand tools (not powered),ACTIVITY,0.0,0.0301851228528751,0.0301851228528751
+categoricas__ACTIVITY_Front-end loader,ACTIVITY,0.0,0.026439502194429837,0.026439502194429837
+categoricas__TRIMESTRE_T2,TRIMESTRE,0.0,-0.02592789961142042,0.02592789961142042
+"categoricas__MINING_EQUIP_Elevator, Skip, Cage, Buckets, Mancage, Slope car",MINING_EQUIP,0.0,0.021872074114535,0.021872074114535
+"categoricas__ACTIVITY_Hand load, Hand shoveling",ACTIVITY,0.0,-0.02145633471785514,0.02145633471785514
+categoricas__TRIMESTRE_T3,TRIMESTRE,0.0,0.021141899327820634,0.021141899327820634
+"categoricas__MINING_EQUIP_Crane, Cherry picker, Lift basket, Scissor truck, Boom truck",MINING_EQUIP,0.0,0.020821358701980437,0.020821358701980437
+"categoricas__SUBUNIT_STRIP, QUARY, OPEN PIT",SUBUNIT,1.0,0.020247906088433496,0.020247906088433496
+"categoricas__ACTIVITY_Surface equipment, NEC",ACTIVITY,0.0,0.018280051046719464,0.018280051046719464
+"categoricas__MINING_EQUIP_Carriage-mounted drills, Rail, Rubber-tired, Jumbo, Air-track drill",MINING_EQUIP,0.0,-0.016193269067312815,0.016193269067312815
+categoricas__ACTIVITY_Mill equipment,ACTIVITY,0.0,0.015298767557074561,0.015298767557074561
+categoricas__SUBUNIT_SURFACE AT UNDERGROUND,SUBUNIT,0.0,0.014183349906870826,0.014183349906870826
+categoricas__SUBUNIT_OFFICE WORKERS AT MINE SITE,SUBUNIT,0.0,-0.013485049656154617,0.013485049656154617
+categoricas__ACTIVITY_Hand tools (powered),ACTIVITY,0.0,0.012856700375849685,0.012856700375849685
+"categoricas__MINING_EQUIP_Screen, Vibrator, Shaker, Rock screener, Scalper",MINING_EQUIP,0.0,-0.012608376717979895,0.012608376717979895
+categoricas__ACTIVITY_Move non-self-propelled equip,ACTIVITY,0.0,-0.012590083346172466,0.012590083346172466
+categoricas__TRIMESTRE_T4,TRIMESTRE,1.0,0.012503898104571929,0.012503898104571929
+"categoricas__MINING_EQUIP_Crusher, Breaker, Mills (ball and rod), Feeder breaker",MINING_EQUIP,0.0,-0.01239130496172323,0.01239130496172323
+categoricas__ACTIVITY_Move power cable,ACTIVITY,0.0,-0.010921969256537654,0.010921969256537654
+categoricas__ACTIVITY_Supervise,ACTIVITY,0.0,0.009886933806527965,0.009886933806527965
+"categoricas__ACTIVITY_Climb scaffolds, Ladders",ACTIVITY,0.0,-0.009786708320918847,0.009786708320918847
+categoricas__ACTIVITY_Inspect equipment or mine,ACTIVITY,0.0,-0.009619030220886003,0.009619030220886003
+"categoricas__MINING_EQUIP_Milling machinery, Block press, Ballast machine",MINING_EQUIP,0.0,0.009543315363579528,0.009543315363579528
+"categoricas__MINING_EQUIP_Mancar, Mantrip, Personnel carrier, Porta bus, Jeep, Jitney, ATV",MINING_EQUIP,0.0,0.007495858304210077,0.007495858304210077
+categoricas__MINING_EQUIP_Hand tools (not powered),MINING_EQUIP,0.0,-0.006416346162352726,0.006416346162352726
+"categoricas__ACTIVITY_Crawling, Kneeling",ACTIVITY,0.0,0.005319679634380722,0.005319679634380722
+categoricas__ACTIVITY_Fork lift,ACTIVITY,0.0,0.005200450916415883,0.005200450916415883
+"categoricas__MINING_EQUIP_Locomotive, (motor) - rail-mounted (Battery, Steam, Electric, Air)",MINING_EQUIP,0.0,-0.00519576867539465,0.00519576867539465
+"categoricas__MINING_EQUIP_Front-end loader, Tractor-shovel, Payloader, Highlift, Skip loader",MINING_EQUIP,0.0,-0.004918467498726766,0.004918467498726766
+"categoricas__MINING_EQUIP_Bulldozer, Dozer, Crawler tractor, Push cat",MINING_EQUIP,0.0,-0.0048407519665257005,0.0048407519665257005
+categoricas__ACTIVITY_Bulldozer,ACTIVITY,0.0,0.004544716694712146,0.004544716694712146
+categoricas__SUBUNIT_DREDGE,SUBUNIT,0.0,0.0038230920494431203,0.0038230920494431203
+"categoricas__MINING_EQUIP_Shovel, Power shovel, Backhoe, Trackhoe, Dragline - Big Muskie",MINING_EQUIP,0.0,-0.0038229798819855443,0.0038229798819855443
+categoricas__ACTIVITY_Observe operations,ACTIVITY,0.0,0.0036853638469039737,0.0036853638469039737
+categoricas__ACTIVITY_Idle,ACTIVITY,0.0,0.0035701250856029778,0.0035701250856029778
+"categoricas__ACTIVITY_Blow gun, Airlance",ACTIVITY,0.0,0.0032764995057996647,0.0032764995057996647
+categoricas__MINING_EQUIP_Air compressor,MINING_EQUIP,0.0,0.0031900026085244023,0.0031900026085244023
+"categoricas__MINING_EQUIP_Pump, Slurry pump, Sump pump",MINING_EQUIP,0.0,-0.003154772466197338,0.003154772466197338
+categoricas__ACTIVITY_Mantrip,ACTIVITY,0.0,0.0031310581885351067,0.0031310581885351067
+"categoricas__MINING_EQUIP_Mucking machine, Overshot loader, Cryderman",MINING_EQUIP,0.0,-0.003020679200677826,0.003020679200677826
+categoricas__ACTIVITY_Travel,ACTIVITY,0.0,0.0029887064414831,0.0029887064414831
+"categoricas__ACTIVITY_Office and lab work, Clerical",ACTIVITY,0.0,0.0028538198261062273,0.0028538198261062273
+"categoricas__ACTIVITY_Bar down, Includes scaling",ACTIVITY,0.0,0.002811378067604831,0.002811378067604831
+"categoricas__ACTIVITY_Roof bolter, Inserting bolt",ACTIVITY,0.0,-0.002707767641801697,0.002707767641801697
+"categoricas__MINING_EQUIP_Rock or roof bolting machine, Pinning machine, Truss bolter",MINING_EQUIP,0.0,-0.0025803721290971,0.0025803721290971
+"categoricas__MINING_EQUIP_Blow pipe, Blow gun, Air lance",MINING_EQUIP,0.0,0.0022600945962188974,0.0022600945962188974
+"categoricas__ACTIVITY_Scraper, Pan scraper",ACTIVITY,0.0,0.001922908838182958,0.001922908838182958
+"categoricas__ACTIVITY_Underground equipment, NEC",ACTIVITY,0.0,0.0015840539392946854,0.0015840539392946854
+"categoricas__ACTIVITY_Utility truck, Water trucks",ACTIVITY,0.0,0.0014661067303659114,0.0014661067303659114
+"categoricas__MINING_EQUIP_Bench grinder, Drill press, Band/Table saw, Sandblaster",MINING_EQUIP,0.0,-0.0014578194504235322,0.0014578194504235322
+categoricas__ACTIVITY_Locomotive,ACTIVITY,0.0,0.0013966962841412116,0.0013966962841412116
+"categoricas__MINING_EQUIP_Man lift, Lift basket, Basket scaler, Self-propelled hydraulic boom",MINING_EQUIP,0.0,-0.001153651644332696,0.001153651644332696
+categoricas__ACTIVITY_Grinding,ACTIVITY,0.0,0.0011503665129954934,0.0011503665129954934
+"categoricas__MINING_EQUIP_Forklift, Plant cat, Telehandler, Hyster, Lift truck, Skid steer",MINING_EQUIP,0.0,0.0007524285930751731,0.0007524285930751731
+"categoricas__MINING_EQUIP_Scraper loader, Tractor scraper, Pan scraper, Elevating scraper",MINING_EQUIP,0.0,0.0005347197583247877,0.0005347197583247877
+"categoricas__MINING_EQUIP_Trucks, Service truck, Utility truck, Pickup, Water truck, Fuel truck",MINING_EQUIP,0.0,0.0003828591141876951,0.0003828591141876951
+"categoricas__MINING_EQUIP_Mill, Grinding (Rod, Ball, Autogenous, Pug, Hammer)",MINING_EQUIP,0.0,0.0002041662167730477,0.0002041662167730477
+"categoricas__MINING_EQUIP_Rock drill, Jackleg, Airleg, Drifter, Stoper, Buzzy, Jackhammer",MINING_EQUIP,0.0,0.00019909811990002262,0.00019909811990002262
+"categoricas__MINING_EQUIP_Dimension stone machinery, Gangwire saw, Guillotine, Hydrosplit",MINING_EQUIP,0.0,7.622748514096524e-05,7.622748514096524e-05
+"categoricas__MINING_EQUIP_Tractor, Supply car",MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Load-haul-dump, Scoop tram, Transloader, Unitrac, S&S Battery",MINING_EQUIP,0.0,-0.0,0.0
+categoricas__ACTIVITY_Block or chock mine cars,ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Couple or uncouple mine car,ACTIVITY,0.0,0.0,0.0
+"categoricas__ACTIVITY_Blasting, Shoot coal",ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Machine, NEC - Wheelbarrow, Well drilling Rig, Post hole auger",MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Crusher, Breaker",ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Hoist, Car dropper, Hydraulic jack, Mine car retriever, Condor",MINING_EQUIP,0.0,-0.0,0.0
+categoricas__MINING_EQUIP_Impactor,MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Caging, Operate elevator",ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Cutting machine,ACTIVITY,0.0,-0.0,0.0
+categoricas__ACTIVITY_Double jack,ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Gunite machine, Shotcrete",MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Grizzlies for coarse screening, Scalping or skimming of bulk material",MINING_EQUIP,0.0,-0.0,0.0
+categoricas__ACTIVITY_Conveyor belt,ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Mine car, Ore or coal car, Boxcar, Hopper car",MINING_EQUIP,0.0,0.0,0.0
+"categoricas__MINING_EQUIP_Welding machine, Torch, Cutting torch, Arc welder, Air arc",MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Raw coal storage, Tipple, Dump bins",MINING_EQUIP,0.0,0.0,0.0
+"categoricas__MINING_EQUIP_Shuttle car, Buggy, Ram car, Young buggy, Teletram car",MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Cement work, Gunite crew",ACTIVITY,0.0,0.0,0.0
+"categoricas__ACTIVITY_Change house, Bathing",ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Tugger, Air winch, Air hoist, Air jack, Electric winch",MINING_EQUIP,0.0,-0.0,0.0
+categoricas__MINING_EQUIP_Washers,MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Road grader, Motor grader, Motor patrol, Grader, Road scraper",MINING_EQUIP,0.0,0.0,0.0
+"categoricas__ACTIVITY_Chute, Pull or free",ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Track equipment, Re-railer, 335 track shifter, Track jack",MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Drill face, Rib, Side, Down",ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Packaging machine, Bagger, Sewing machine, Palletizer",MINING_EQUIP,0.0,0.0,0.0
+categoricas__ACTIVITY_Climb in piled material,ACTIVITY,0.0,-0.0,0.0
+categoricas__MINING_EQUIP_Ore haulage trucks -  on highway trucks,MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Climb in raise, Shaft, Manway",ACTIVITY,0.0,-0.0,0.0
+categoricas__ACTIVITY_Continuous miner,ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Pneumatic blasting agent loader, Driller loader, Prill loader",MINING_EQUIP,0.0,0.0,0.0
+categoricas__ACTIVITY_Remove/position hydraulic jack,ACTIVITY,0.0,-0.0,0.0
+categoricas__MINING_EQUIP_Flotation and filters,MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Timbering, Build cribs",ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Load-haul-dump (UG),ACTIVITY,0.0,-0.0,0.0
+categoricas__ACTIVITY_Working with chemicals,ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Welding or cutting,ACTIVITY,0.0,-0.0,0.0
+categoricas__ACTIVITY_Ventilation maintenance,ACTIVITY,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Barge, Boat, Dredge",ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Unknown,ACTIVITY,0.0,-0.0,0.0
+categoricas__ACTIVITY_Mucking machine,ACTIVITY,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Other, NEC",ACTIVITY,0.0,-0.0,0.0
+categoricas__ACTIVITY_Lay or repair railroad track,ACTIVITY,0.0,0.0,0.0
+"categoricas__ACTIVITY_Surface construction, NEC",ACTIVITY,0.0,0.0,0.0
+"categoricas__ACTIVITY_Power shovel, Dragline",ACTIVITY,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Spot rail cars, Trip riding",ACTIVITY,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Shuttle car, Ram car, Buggy",ACTIVITY,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Roof bolter, NEC",ACTIVITY,0.0,0.0,0.0
+"categoricas__ACTIVITY_Roof bolter, Drilling",ACTIVITY,0.0,-0.0,0.0
+categoricas__ACTIVITY_Ride equipment,ACTIVITY,0.0,-0.0,0.0
+categoricas__SUBUNIT_INDEPENDENT SHOPS OR YARDS,SUBUNIT,0.0,-0.0,0.0
+categoricas__ACTIVITY_Horseplay,ACTIVITY,0.0,0.0,0.0
+categoricas__MINING_EQUIP_Fan,MINING_EQUIP,0.0,0.0,0.0
+"categoricas__MINING_EQUIP_Classifier, Screw classifer, Spirial classifier, Cyclone classifier",MINING_EQUIP,0.0,0.0,0.0
+categoricas__ACTIVITY_Electrical maintenance,ACTIVITY,0.0,0.0,0.0
+"categoricas__ACTIVITY_Rerail equipment, Sprag",ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Cutting machine, Chain cutter",MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__ACTIVITY_Enter/work in bins, Silos",ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Environmental tests or checks,ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Escaping a hazard,ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Continuous miner, Tunnel borer, Road header",MINING_EQUIP,0.0,0.0,0.0
+categoricas__MINING_EQUIP_Chute,MINING_EQUIP,0.0,-0.0,0.0
+categoricas__SUBUNIT_OTHER MINING,SUBUNIT,0.0,0.0,0.0
+categoricas__ACTIVITY_Grader,ACTIVITY,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Boats, Barges, Other water transportation",MINING_EQUIP,0.0,-0.0,0.0
+"categoricas__MINING_EQUIP_Auger machine, Highwall miner, Auger highwall drill, Auger drill",MINING_EQUIP,0.0,-0.0,0.0
+categoricas__ACTIVITY_Handling explosives,ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Handling timber,ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Hang or reposition tubing,ACTIVITY,0.0,0.0,0.0
+categoricas__ACTIVITY_Hoist,ACTIVITY,0.0,-0.0,0.0
+categoricas__MINING_EQUIP_Dredge,MINING_EQUIP,0.0,0.0,0.0

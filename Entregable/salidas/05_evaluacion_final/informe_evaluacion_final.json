@@ -1,0 +1,50 @@
+{
+  "protocolo": "Entrenamiento 2022-2023, selección 2024, evaluación de TEST 2025",
+  "advertencia": "TEST se reserva para evaluación final. No utilizar estos resultados para elegir modelos, ajustar hiperparámetros ni tomar nuevas decisiones.",
+  "modelo_ml_seleccionado_en_val": {
+    "modelo": "regresion_logistica",
+    "balanceo": "ninguno",
+    "filas_train_ajustadas": 7619,
+    "accuracy": 0.76803,
+    "balanced_accuracy": 0.58167,
+    "precision_macro": 0.65659,
+    "recall_macro": 0.58167,
+    "f1_macro": 0.59658,
+    "f1_weighted": 0.74812
+  },
+  "modelo_dl_seleccionado_en_val": {
+    "arquitectura": "mlp_simple",
+    "epoca_seleccionada": 34,
+    "epocas_ejecutadas": 42,
+    "segundos": 3.23,
+    "parametros": 10188,
+    "accuracy": 0.76437,
+    "precision_macro": 0.63754,
+    "recall_macro": 0.58729,
+    "f1_macro": 0.59534,
+    "f1_weighted": 0.74503
+  },
+  "resultados_test": [
+    {
+      "modelo": "machine_learning",
+      "accuracy": 0.7581627006087438,
+      "balanced_accuracy": 0.5663836507287486,
+      "precision_macro": 0.674766670335369,
+      "recall_macro": 0.5663836507287486,
+      "f1_macro": 0.5808771080433133,
+      "f1_weighted": 0.7399056267306077,
+      "auc_ovr_macro": 0.913335760707649
+    },
+    {
+      "modelo": "deep_learning",
+      "accuracy": 0.7567791920309906,
+      "balanced_accuracy": 0.5643612136901722,
+      "precision_macro": 0.6102360899611832,
+      "recall_macro": 0.5643612136901722,
+      "f1_macro": 0.5739319397191506,
+      "f1_weighted": 0.7389930242701753,
+      "auc_ovr_macro": 0.9142560202030814
+    }
+  ],
+  "limitacion": "Distribución de mecanismos condicionada a accidentes reportados; no estima el riesgo absoluto de accidentes por tarea."
+}

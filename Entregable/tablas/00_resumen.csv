@@ -1,0 +1,12 @@
+﻿indicador,valor
+filas,15061
+variables_originales,41
+minas_unicas,3362
+operadores_unicos,2057
+documentos_unicos,15061
+documentos_duplicados,0
+filas_duplicadas,0
+fechas_invalidas,0
+anio_no_coincide,0
+accident_time_invalida_HHMM,880
+shift_time_invalida_HHMM,192

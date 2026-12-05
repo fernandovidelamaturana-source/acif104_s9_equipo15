@@ -1,0 +1,14 @@
+﻿modelo,balanceo,accuracy,balanced_accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,filas_train_ajustadas
+regresion_logistica,ninguno,0.76803,0.58167,0.65659,0.58167,0.59658,0.74812,7619.0
+svm_lineal,ninguno,0.76228,0.58171,0.62166,0.58171,0.58731,0.74202,7619.0
+svm_lineal,submuestreo,0.73851,0.58483,0.57087,0.58483,0.57367,0.72504,3435.0
+regresion_logistica,submuestreo,0.72597,0.58302,0.5672,0.58302,0.5723,0.71713,3435.0
+random_forest,submuestreo,0.71186,0.56349,0.59101,0.56349,0.55079,0.70192,3435.0
+svm_lineal,pesos,0.7372,0.58099,0.56559,0.58099,0.54746,0.72016,7619.0
+random_forest,pesos,0.60972,0.59423,0.55211,0.59423,0.52943,0.63126,7619.0
+regresion_logistica,sobremuestreo,0.6092,0.59761,0.55895,0.59761,0.52827,0.63748,27288.0
+regresion_logistica,pesos,0.60815,0.59579,0.55721,0.59579,0.52709,0.63412,7619.0
+random_forest,ninguno,0.74269,0.51874,0.5942,0.51874,0.5249,0.70661,7619.0
+random_forest,sobremuestreo,0.58568,0.57939,0.53915,0.57939,0.5195,0.6162,27288.0
+svm_lineal,sobremuestreo,0.57419,0.58902,0.53257,0.58902,0.49095,0.59367,27288.0
+baseline_mayoritaria,ninguno,0.31165,0.08333,0.02597,0.08333,0.0396,0.1481,

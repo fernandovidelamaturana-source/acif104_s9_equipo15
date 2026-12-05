@@ -1,0 +1,4 @@
+﻿arquitectura,epoca_seleccionada,epocas_ejecutadas,segundos,parametros,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted
+mlp_simple,34,42,3.23,10188,0.76437,0.63754,0.58729,0.59534,0.74503
+mlp_profunda,30,38,6.06,79564,0.76097,0.63611,0.58276,0.58994,0.73991
+mlp_residual,7,15,2.99,86924,0.75784,0.66305,0.5781,0.58921,0.73672

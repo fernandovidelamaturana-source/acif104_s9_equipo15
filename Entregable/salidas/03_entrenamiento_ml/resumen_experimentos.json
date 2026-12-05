@@ -1,0 +1,38 @@
+{
+  "protocolo": "Train 2022-2023 / validación 2024 / test 2025 reservado",
+  "objetivo": "CLASSIFICATION entre accidentes reportados (NO riesgo absoluto por tarea)",
+  "criterio_seleccion": "F1 macro en validación 2024",
+  "modelos": [
+    "regresion_logistica",
+    "random_forest",
+    "svm_lineal"
+  ],
+  "estrategias": [
+    "ninguno",
+    "pesos",
+    "sobremuestreo",
+    "submuestreo"
+  ],
+  "modelo_seleccionado": {
+    "modelo": "regresion_logistica",
+    "balanceo": "ninguno",
+    "filas_train_ajustadas": 7619,
+    "accuracy": 0.76803,
+    "balanced_accuracy": 0.58167,
+    "precision_macro": 0.65659,
+    "recall_macro": 0.58167,
+    "f1_macro": 0.59658,
+    "f1_weighted": 0.74812
+  },
+  "baseline": {
+    "modelo": "baseline_mayoritaria",
+    "balanceo": "ninguno",
+    "accuracy": 0.31165,
+    "balanced_accuracy": 0.08333,
+    "precision_macro": 0.02597,
+    "recall_macro": 0.08333,
+    "f1_macro": 0.0396,
+    "f1_weighted": 0.1481
+  },
+  "nota": "El test 2025 no se cargó ni se evaluó en este script. La evaluación final se realizará al concluir la selección ML y DL."
+}

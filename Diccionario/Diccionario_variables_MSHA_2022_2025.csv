@@ -1,0 +1,42 @@
+﻿variable,rol_del_equipo,descripcion_operativa,justificacion_y_tratamiento,dtype_original,valores_unicos,porcentaje_nulos
+MINE_ID,identificador,Código de identificación de la mina,No es una magnitud medible; agrupa accidentes de una misma mina.,int64,3362,0.0
+OPERATOR_NAME,alta cardinalidad,Nombre de la empresa operadora,Miles de nombres distintos; revisar variantes y agrupar solo con fundamento.,object,2057,0.01
+DOCUMENT_NO,identificador,Número de documento o reporte del accidente,Clave única; excluir como variable explicativa.,int64,15061,0.0
+SUBUNIT_CD,nominal,Código de subunidad minera,"Es un código de categoría, no un recuento.",int64,8,0.0
+SUBUNIT,nominal,Tipo de subunidad minera,"Categorías como mina subterránea, rajo o planta; sin orden general.",object,8,0.0
+ACCIDENT_DT,fecha,Fecha de ocurrencia del accidente,"Convertir MM/DD/AAAA a fecha; derivar mes, año o día con justificación.",object,1452,0.0
+CAL_YR,discreta,Año calendario del accidente,"Número entero del calendario; variable temporal derivada, redundante con la fecha.",int64,4,0.0
+CAL_QTR,ordinal,Trimestre calendario (1–4),Tiene secuencia temporal declarada 1 < 2 < 3 < 4; es cíclica entre años.,int64,4,0.0
+FISCAL_YR,discreta,Año fiscal registrado,No equiparar con año calendario; puede ser 2026 para accidentes de 2025.,int64,5,0.0
+FISCAL_QTR,ordinal,Trimestre fiscal (1–4),Tiene secuencia declarada 1 < 2 < 3 < 4 dentro de cada año fiscal.,int64,4,0.0
+ACCIDENT_TIME,fecha,Hora de ocurrencia en formato HHMM,"No es continua; convertir a hora, revisar 9999 y 2400; no imputar sin criterio.",int64,923,0.0
+DEGREE_INJURY_CD,nominal,Código de resultado/grado de lesión,"Códigos incluyen fatalidad, accidente sin lesión, enfermedad, no empleados; NO es escala ordinal completa.",int64,11,0.0
+DEGREE_INJURY,nominal,Descripción del resultado/grado de lesión,Las once clases no constituyen un orden único de gravedad; posible escala derivada documentada.,object,11,0.0
+FIPS_STATE_CD,nominal,Código geográfico del estado,Identifica estado de EE. UU.; no es variable numérica medible.,int64,52,0.0
+MINING_EQUIP_CD,nominal,Código de equipo minero implicado,Código categórico; faltantes pueden indicar no aplica o no informado.,float64,58,51.87
+MINING_EQUIP,alta cardinalidad,Descripción del equipo minero,"58 clases, algunas poco frecuentes; evaluar agrupación y faltantes.",object,58,51.87
+EQUIP_MFR_CD,nominal,Código del fabricante del equipo,Código categórico; revisar nulos con variable de equipo.,float64,79,51.87
+SHIFT_BEGIN_TIME,fecha,Hora de inicio del turno (HHMM),"Variable temporal de hora, no cantidad; convertir y validar HHMM.",int64,280,0.0
+CLASSIFICATION_CD,nominal,Código de clasificación del incidente,Número usado como etiqueta de categorías.,int64,28,0.0
+CLASSIFICATION,nominal,Clasificación general del accidente,Categorías de accidentes; sin orden natural.,object,28,0.0
+ACCIDENT_TYPE_CD,nominal,Código del mecanismo de accidente,"Etiqueta numérica, no número de accidentes.",int64,42,0.0
+ACCIDENT_TYPE,alta cardinalidad,Tipo detallado de accidente,42 tipos distintos; considerar agrupar clases poco frecuentes.,object,42,0.0
+NO_INJURIES,discreta,Número de personas lesionadas,Recuento entero; revisar extremos y ceros.,int64,7,0.0
+TOT_EXPER,continua,Experiencia laboral total reportada,Magnitud decimal; revisar unidad en documentación MSHA y valores atípicos.,float64,1595,5.68
+MINE_EXPER,continua,Experiencia en la mina reportada,Magnitud decimal; revisar unidad y nulos.,float64,1491,5.93
+JOB_EXPER,continua,Experiencia en la ocupación reportada,Magnitud decimal; revisar unidad y nulos.,float64,1324,5.54
+OCCUPATION_CD,nominal,Código de ocupación,"Código de ocupación, no recuento.",float64,164,4.76
+OCCUPATION,alta cardinalidad,Ocupación del trabajador,"135 descripciones; frases agrupadas son categorías, no texto libre narrativo.",object,135,4.76
+ACTIVITY_CD,nominal,Código de actividad realizada,"Código de categoría, no valor continuo.",float64,82,4.77
+ACTIVITY,alta cardinalidad,Actividad realizada al accidentarse,82 actividades; categorías con frecuencia desigual.,object,82,4.77
+INJURY_SOURCE_CD,nominal,Código de fuente del daño,Etiqueta numérica de una categoría.,float64,114,4.76
+INJURY_SOURCE,alta cardinalidad,Fuente de la lesión,114 categorías; se pueden agrupar familias justificadamente.,object,114,4.76
+NATURE_INJURY_CD,nominal,Código de naturaleza de lesión,"Código de clasificación, no variable cuantitativa.",float64,33,4.76
+NATURE_INJURY,alta cardinalidad,Naturaleza de la lesión,33 categorías; no hay orden natural de todas.,object,33,4.76
+INJ_BODY_PART_CD,nominal,Código de zona corporal lesionada,"Código categórico, no cantidad de partes afectadas.",float64,45,4.76
+INJ_BODY_PART,alta cardinalidad,Parte del cuerpo afectada,45 categorías anatómicas; no ordinal.,object,45,4.76
+SCHEDULE_CHARGE,discreta,Cargo de días equivalente según tabla de severidad,Valor entero administrativo; revisar su definición y distinguirlo de días observados.,int64,26,0.0
+DAYS_RESTRICT,discreta,Días de actividad laboral restringida,Conteo de días; faltantes no deben equipararse automáticamente a cero.,float64,268,8.79
+DAYS_LOST,discreta,Días de trabajo perdidos,Conteo de días; variable candidata para medir consecuencias.,float64,376,7.43
+TRANS_TERM,binaria,Traslado o término laboral reportado,"Y/N, con valores faltantes; codificación 1/0 solo si la definición se confirma.",object,2,8.37
+COAL_METAL_IND,nominal,Indicador del grupo de minería,Constante M en este recorte; excluir del modelado por varianza cero.,object,1,0.0

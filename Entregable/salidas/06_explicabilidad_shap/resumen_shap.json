@@ -1,0 +1,18 @@
+{
+  "analisis": "Explicabilidad del modelo seleccionado con SHAP",
+  "modelo": "LogisticRegression",
+  "shap_version": "0.46.0",
+  "muestras_fondo_train": 180,
+  "muestras_explicadas_val": 120,
+  "clases": 12,
+  "max_error_reconstruccion_logit": 8.881784197001252e-16,
+  "metodo_importancia": "Media del valor absoluto SHAP en observaciones y clases; suma por grupos One-Hot",
+  "advertencias": [
+    "Explicaciones SHAP de logits por clase, NO de probabilidades ni de causalidad.",
+    "Las probabilidades mostradas son condicionales a accidentes reportados.",
+    "Se utilizan TRAIN 2022-2023 como referencia y VAL 2024 para explicar ejemplos.",
+    "No se abren archivos TEST 2025 ni se reentrena el modelo.",
+    "Las importancias agrupadas dependen del número de categorías One-Hot.",
+    "Las explicaciones individuales son ejemplos de validación; no validan aplicación operativa en Chile."
+  ]
+}

@@ -1,0 +1,42 @@
+﻿variable,segun_validador,segun_equipo,coincide
+MINE_ID,continua,identificador,False
+OPERATOR_NAME,alta cardinalidad,alta cardinalidad,True
+DOCUMENT_NO,identificador,identificador,True
+SUBUNIT_CD,discreta,nominal,False
+SUBUNIT,nominal,nominal,True
+ACCIDENT_DT,fecha,fecha,True
+CAL_YR,discreta,discreta,True
+CAL_QTR,discreta,ordinal,False
+FISCAL_YR,discreta,discreta,True
+FISCAL_QTR,discreta,ordinal,False
+ACCIDENT_TIME,continua,fecha,False
+DEGREE_INJURY_CD,discreta,nominal,False
+DEGREE_INJURY,nominal,nominal,True
+FIPS_STATE_CD,discreta,nominal,False
+MINING_EQUIP_CD,discreta,nominal,False
+MINING_EQUIP,alta cardinalidad,alta cardinalidad,True
+EQUIP_MFR_CD,discreta,nominal,False
+SHIFT_BEGIN_TIME,discreta,fecha,False
+CLASSIFICATION_CD,discreta,nominal,False
+CLASSIFICATION,alta cardinalidad,nominal,False
+ACCIDENT_TYPE_CD,discreta,nominal,False
+ACCIDENT_TYPE,alta cardinalidad,alta cardinalidad,True
+NO_INJURIES,discreta,discreta,True
+TOT_EXPER,continua,continua,True
+MINE_EXPER,continua,continua,True
+JOB_EXPER,continua,continua,True
+OCCUPATION_CD,discreta,nominal,False
+OCCUPATION,texto libre,alta cardinalidad,False
+ACTIVITY_CD,discreta,nominal,False
+ACTIVITY,alta cardinalidad,alta cardinalidad,True
+INJURY_SOURCE_CD,discreta,nominal,False
+INJURY_SOURCE,alta cardinalidad,alta cardinalidad,True
+NATURE_INJURY_CD,discreta,nominal,False
+NATURE_INJURY,alta cardinalidad,alta cardinalidad,True
+INJ_BODY_PART_CD,discreta,nominal,False
+INJ_BODY_PART,alta cardinalidad,alta cardinalidad,True
+SCHEDULE_CHARGE,discreta,discreta,True
+DAYS_RESTRICT,discreta,discreta,True
+DAYS_LOST,discreta,discreta,True
+TRANS_TERM,binaria,binaria,True
+COAL_METAL_IND,nominal,nominal,True

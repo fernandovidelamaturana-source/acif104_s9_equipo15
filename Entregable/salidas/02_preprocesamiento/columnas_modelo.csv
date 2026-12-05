@@ -1,0 +1,147 @@
+feature
+"categoricas__ACTIVITY_Bar down, Includes scaling"
+"categoricas__ACTIVITY_Barge, Boat, Dredge"
+"categoricas__ACTIVITY_Blasting, Shoot coal"
+categoricas__ACTIVITY_Block or chock mine cars
+"categoricas__ACTIVITY_Blow gun, Airlance"
+categoricas__ACTIVITY_Bulldozer
+"categoricas__ACTIVITY_Caging, Operate elevator"
+"categoricas__ACTIVITY_Cement work, Gunite crew"
+"categoricas__ACTIVITY_Change house, Bathing"
+"categoricas__ACTIVITY_Chute, Pull or free"
+categoricas__ACTIVITY_Climb in piled material
+"categoricas__ACTIVITY_Climb in raise, Shaft, Manway"
+"categoricas__ACTIVITY_Climb scaffolds, Ladders"
+categoricas__ACTIVITY_Continuous miner
+categoricas__ACTIVITY_Conveyor belt
+categoricas__ACTIVITY_Couple or uncouple mine car
+"categoricas__ACTIVITY_Crawling, Kneeling"
+"categoricas__ACTIVITY_Crusher, Breaker"
+categoricas__ACTIVITY_Cutting machine
+categoricas__ACTIVITY_Double jack
+"categoricas__ACTIVITY_Drill face, Rib, Side, Down"
+categoricas__ACTIVITY_Electrical maintenance
+"categoricas__ACTIVITY_Enter/work in bins, Silos"
+categoricas__ACTIVITY_Environmental tests or checks
+categoricas__ACTIVITY_Escaping a hazard
+categoricas__ACTIVITY_Fork lift
+categoricas__ACTIVITY_Front-end loader
+categoricas__ACTIVITY_Getting on or off equipment
+categoricas__ACTIVITY_Grader
+categoricas__ACTIVITY_Grinding
+"categoricas__ACTIVITY_Hand load, Hand shoveling"
+categoricas__ACTIVITY_Hand tools (not powered)
+categoricas__ACTIVITY_Hand tools (powered)
+"categoricas__ACTIVITY_Handling coal, Rock, Ore"
+categoricas__ACTIVITY_Handling explosives
+categoricas__ACTIVITY_Handling supplies or material
+categoricas__ACTIVITY_Handling timber
+categoricas__ACTIVITY_Hang or reposition tubing
+categoricas__ACTIVITY_Haulage or Dump truck
+categoricas__ACTIVITY_Hoist
+categoricas__ACTIVITY_Horseplay
+categoricas__ACTIVITY_Idle
+categoricas__ACTIVITY_Inspect equipment or mine
+categoricas__ACTIVITY_Lay or repair railroad track
+categoricas__ACTIVITY_Load-haul-dump (UG)
+categoricas__ACTIVITY_Locomotive
+categoricas__ACTIVITY_Machine maintenance
+categoricas__ACTIVITY_Mantrip
+categoricas__ACTIVITY_Mill equipment
+categoricas__ACTIVITY_Move non-self-propelled equip
+categoricas__ACTIVITY_Move power cable
+categoricas__ACTIVITY_Mucking machine
+categoricas__ACTIVITY_NO_INFORMADO
+categoricas__ACTIVITY_Observe operations
+"categoricas__ACTIVITY_Office and lab work, Clerical"
+"categoricas__ACTIVITY_Other, NEC"
+"categoricas__ACTIVITY_Power shovel, Dragline"
+categoricas__ACTIVITY_Remove/position hydraulic jack
+"categoricas__ACTIVITY_Rerail equipment, Sprag"
+categoricas__ACTIVITY_Ride equipment
+"categoricas__ACTIVITY_Roof bolter, Drilling"
+"categoricas__ACTIVITY_Roof bolter, Inserting bolt"
+"categoricas__ACTIVITY_Roof bolter, NEC"
+"categoricas__ACTIVITY_Scraper, Pan scraper"
+"categoricas__ACTIVITY_Shuttle car, Ram car, Buggy"
+"categoricas__ACTIVITY_Spot rail cars, Trip riding"
+categoricas__ACTIVITY_Supervise
+"categoricas__ACTIVITY_Surface construction, NEC"
+"categoricas__ACTIVITY_Surface equipment, NEC"
+"categoricas__ACTIVITY_Timbering, Build cribs"
+categoricas__ACTIVITY_Travel
+"categoricas__ACTIVITY_Underground equipment, NEC"
+categoricas__ACTIVITY_Unknown
+"categoricas__ACTIVITY_Utility truck, Water trucks"
+categoricas__ACTIVITY_Ventilation maintenance
+"categoricas__ACTIVITY_Walking, Running"
+categoricas__ACTIVITY_Welding or cutting
+categoricas__ACTIVITY_Working with chemicals
+categoricas__SUBUNIT_DREDGE
+categoricas__SUBUNIT_INDEPENDENT SHOPS OR YARDS
+categoricas__SUBUNIT_MILL OPERATION/PREPARATION PLANT
+categoricas__SUBUNIT_OFFICE WORKERS AT MINE SITE
+categoricas__SUBUNIT_OTHER MINING
+"categoricas__SUBUNIT_STRIP, QUARY, OPEN PIT"
+categoricas__SUBUNIT_SURFACE AT UNDERGROUND
+categoricas__SUBUNIT_UNDERGROUND
+categoricas__MINING_EQUIP_Air compressor
+"categoricas__MINING_EQUIP_Auger machine, Highwall miner, Auger highwall drill, Auger drill"
+"categoricas__MINING_EQUIP_Bench grinder, Drill press, Band/Table saw, Sandblaster"
+"categoricas__MINING_EQUIP_Blow pipe, Blow gun, Air lance"
+"categoricas__MINING_EQUIP_Boats, Barges, Other water transportation"
+"categoricas__MINING_EQUIP_Bulldozer, Dozer, Crawler tractor, Push cat"
+"categoricas__MINING_EQUIP_Carriage-mounted drills, Rail, Rubber-tired, Jumbo, Air-track drill"
+categoricas__MINING_EQUIP_Chute
+"categoricas__MINING_EQUIP_Classifier, Screw classifer, Spirial classifier, Cyclone classifier"
+"categoricas__MINING_EQUIP_Continuous miner, Tunnel borer, Road header"
+"categoricas__MINING_EQUIP_Conveyor, Belt feeder, Stage loader, Hopper shaker, Belt structure"
+"categoricas__MINING_EQUIP_Crane, Cherry picker, Lift basket, Scissor truck, Boom truck"
+"categoricas__MINING_EQUIP_Crusher, Breaker, Mills (ball and rod), Feeder breaker"
+"categoricas__MINING_EQUIP_Cutting machine, Chain cutter"
+"categoricas__MINING_EQUIP_Dimension stone machinery, Gangwire saw, Guillotine, Hydrosplit"
+categoricas__MINING_EQUIP_Dredge
+"categoricas__MINING_EQUIP_Elevator, Skip, Cage, Buckets, Mancage, Slope car"
+categoricas__MINING_EQUIP_Fan
+categoricas__MINING_EQUIP_Flotation and filters
+"categoricas__MINING_EQUIP_Forklift, Plant cat, Telehandler, Hyster, Lift truck, Skid steer"
+"categoricas__MINING_EQUIP_Front-end loader, Tractor-shovel, Payloader, Highlift, Skip loader"
+"categoricas__MINING_EQUIP_Grizzlies for coarse screening, Scalping or skimming of bulk material"
+"categoricas__MINING_EQUIP_Gunite machine, Shotcrete"
+categoricas__MINING_EQUIP_Hand tools (not powered)
+categoricas__MINING_EQUIP_Hand tools (powered)
+"categoricas__MINING_EQUIP_Hoist, Car dropper, Hydraulic jack, Mine car retriever, Condor"
+categoricas__MINING_EQUIP_Impactor
+"categoricas__MINING_EQUIP_Load-haul-dump, Scoop tram, Transloader, Unitrac, S&S Battery"
+"categoricas__MINING_EQUIP_Locomotive, (motor) - rail-mounted (Battery, Steam, Electric, Air)"
+"categoricas__MINING_EQUIP_Machine, NEC - Wheelbarrow, Well drilling Rig, Post hole auger"
+"categoricas__MINING_EQUIP_Man lift, Lift basket, Basket scaler, Self-propelled hydraulic boom"
+"categoricas__MINING_EQUIP_Mancar, Mantrip, Personnel carrier, Porta bus, Jeep, Jitney, ATV"
+"categoricas__MINING_EQUIP_Mill, Grinding (Rod, Ball, Autogenous, Pug, Hammer)"
+"categoricas__MINING_EQUIP_Milling machinery, Block press, Ballast machine"
+"categoricas__MINING_EQUIP_Mine car, Ore or coal car, Boxcar, Hopper car"
+"categoricas__MINING_EQUIP_Mucking machine, Overshot loader, Cryderman"
+categoricas__MINING_EQUIP_NO_INFORMADO
+categoricas__MINING_EQUIP_Ore haulage trucks -  on highway trucks
+categoricas__MINING_EQUIP_Ore haulage trucks - off highway trucks
+"categoricas__MINING_EQUIP_Packaging machine, Bagger, Sewing machine, Palletizer"
+"categoricas__MINING_EQUIP_Pneumatic blasting agent loader, Driller loader, Prill loader"
+"categoricas__MINING_EQUIP_Pump, Slurry pump, Sump pump"
+"categoricas__MINING_EQUIP_Raw coal storage, Tipple, Dump bins"
+"categoricas__MINING_EQUIP_Road grader, Motor grader, Motor patrol, Grader, Road scraper"
+"categoricas__MINING_EQUIP_Rock drill, Jackleg, Airleg, Drifter, Stoper, Buzzy, Jackhammer"
+"categoricas__MINING_EQUIP_Rock or roof bolting machine, Pinning machine, Truss bolter"
+"categoricas__MINING_EQUIP_Scraper loader, Tractor scraper, Pan scraper, Elevating scraper"
+"categoricas__MINING_EQUIP_Screen, Vibrator, Shaker, Rock screener, Scalper"
+"categoricas__MINING_EQUIP_Shovel, Power shovel, Backhoe, Trackhoe, Dragline - Big Muskie"
+"categoricas__MINING_EQUIP_Shuttle car, Buggy, Ram car, Young buggy, Teletram car"
+"categoricas__MINING_EQUIP_Track equipment, Re-railer, 335 track shifter, Track jack"
+"categoricas__MINING_EQUIP_Tractor, Supply car"
+"categoricas__MINING_EQUIP_Trucks, Service truck, Utility truck, Pickup, Water truck, Fuel truck"
+"categoricas__MINING_EQUIP_Tugger, Air winch, Air hoist, Air jack, Electric winch"
+categoricas__MINING_EQUIP_Washers
+"categoricas__MINING_EQUIP_Welding machine, Torch, Cutting torch, Arc welder, Air arc"
+categoricas__TRIMESTRE_T1
+categoricas__TRIMESTRE_T2
+categoricas__TRIMESTRE_T3
+categoricas__TRIMESTRE_T4
