@@ -88,3 +88,40 @@ nuevos ni concurrencia de multiples usuarios.
 
 Las pruebas visuales del frontend complementan
 las pruebas automaticas del backend.
+
+## Verificacion de reproducibilidad desde GitHub
+
+Fecha: 5 de diciembre de 2026.
+
+Commit evaluado: 8c9052a.
+
+Se descargo una copia limpia de la rama desarrollo-v2
+desde GitHub en una carpeta temporal independiente.
+
+Se ejecuto:
+
+    bash ejecutar_v2.sh test
+
+Resultados:
+
+- 24 pruebas aprobadas.
+- 0 pruebas fallidas.
+- 150 solicitudes de benchmark completadas.
+- Tres modelos cargados correctamente.
+- Procesamiento de hasta 5000 registros.
+- Explicabilidad SHAP reproducida.
+- Validacion y monitoreo verificados.
+
+Latencia mediana para 5000 registros:
+
+| Modelo | Latencia |
+|---|---:|
+| ML original | 7.190 ms |
+| ML refinado | 6.955 ms |
+| DL refinado | 7.403 ms |
+
+La prueba confirma la disponibilidad de los artefactos
+necesarios desde el repositorio publicado.
+
+Se utilizo el entorno Python existente.
+No se verifico una instalacion nueva de dependencias.

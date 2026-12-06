@@ -450,3 +450,17 @@ Fernando Videla Maturana.
 Universidad Andrés Bello.
 
 ACIF104 - Equipo 15 - 2026.
+
+## 18. Verificación de reproducibilidad
+
+El 5 de diciembre de 2026 se descargó una copia
+limpia del repositorio desde GitHub.
+
+Se reprodujeron satisfactoriamente las 24 pruebas
+de integración y las 150 solicitudes de benchmark.
+
+Los tres modelos funcionaron sin requerir el CSV
+original ni archivos externos a la copia descargada.
+
+La verificación se realizó utilizando el entorno
+Python existente en macOS ARM64.
