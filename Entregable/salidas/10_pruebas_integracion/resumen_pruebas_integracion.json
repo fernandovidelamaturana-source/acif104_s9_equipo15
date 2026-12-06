@@ -1,8 +1,8 @@
 {
-  "fecha_utc": "2026-12-06T00:02:04.396059+00:00",
+  "fecha_utc": "2026-12-06T02:28:41.427625+00:00",
   "proyecto": "Cuidemonos IA v2.0",
-  "total_pruebas": 24,
-  "aprobadas": 24,
+  "total_pruebas": 25,
+  "aprobadas": 25,
   "fallidas": 0,
   "porcentaje_aprobacion": 100.0,
   "modelos_integrados": [

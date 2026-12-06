@@ -1,0 +1,9 @@
+{
+  "total_pruebas": 9,
+  "aprobadas": 9,
+  "modelos": 3,
+  "predicciones_sinteticas_monitoreadas": 300,
+  "datos_reales_utilizados": false,
+  "test_2025_utilizado": false,
+  "nota": "Las etiquetas sinteticas verifican el calculo del evaluador, no la exactitud predictiva de los modelos."
+}

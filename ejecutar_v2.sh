@@ -4,7 +4,6 @@ set -e
 
 cd "$(dirname "$0")"
 
-# Configuracion estable verificada en macOS ARM64
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
@@ -15,30 +14,57 @@ export PYTHONFAULTHANDLER=1
 case "${1:-app}" in
 
     app)
-        echo "Iniciando Cuidemonos IA v2.0"
-        python -m streamlit run Entregable/frontend/app.py \
+        python -m streamlit run \
+            Entregable/frontend/app.py \
             --server.port 8502 \
             --server.address 127.0.0.1 \
+            --server.fileWatcherType none \
             --browser.gatherUsageStats false
         ;;
 
     test)
-        echo "Ejecutando pruebas de integracion"
         python Entregable/10_pruebas_integracion.py
         ;;
 
     ml)
-        echo "Refinamiento Machine Learning"
         python Entregable/08_refinamiento_ml.py
         ;;
 
     dl)
-        echo "Refinamiento Deep Learning"
         python Entregable/09_refinamiento_dl.py
         ;;
 
+    evaluar)
+        echo "Evaluacion retrospectiva TEST 2025"
+        python Entregable/11_evaluacion_complementaria.py
+        ;;
+
+    shap)
+        python Entregable/12_explicabilidad_dl.py
+        ;;
+
+    errores)
+        python Entregable/13_analisis_errores.py
+        ;;
+
+    monitoreo)
+        python Entregable/14_monitoreo_avanzado.py
+        ;;
+
+    frontend)
+        python Entregable/15_pruebas_frontend.py
+        ;;
+
+    verificar)
+        python Entregable/10_pruebas_integracion.py
+        python Entregable/14_monitoreo_avanzado.py
+        python Entregable/15_pruebas_frontend.py
+        ;;
+
     *)
-        echo "Uso: bash ejecutar_v2.sh [app|test|ml|dl]"
+        echo "Comandos disponibles:"
+        echo "app test ml dl evaluar shap errores"
+        echo "monitoreo frontend verificar"
         exit 1
         ;;
 

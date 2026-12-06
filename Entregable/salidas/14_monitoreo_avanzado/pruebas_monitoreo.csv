@@ -1,0 +1,10 @@
+modelo,prueba,estado
+ml_original,Monitoreo agregado,APROBADO
+ml_original,Evaluador etiquetado sintetico,APROBADO
+ml_original,Rechazo de etiqueta invalida,APROBADO
+ml_refinado,Monitoreo agregado,APROBADO
+ml_refinado,Evaluador etiquetado sintetico,APROBADO
+ml_refinado,Rechazo de etiqueta invalida,APROBADO
+dl_refinado,Monitoreo agregado,APROBADO
+dl_refinado,Evaluador etiquetado sintetico,APROBADO
+dl_refinado,Rechazo de etiqueta invalida,APROBADO

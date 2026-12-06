@@ -1,0 +1,12 @@
+prueba,estado,detalle,tiempo_ms
+Inicio de aplicacion,APROBADO,Cinco modulos y tres modelos disponibles,125.769
+Prediccion individual ml_original,APROBADO,Inferencia y Top-3 visualizados,59.406
+Explicabilidad SHAP ml_original,APROBADO,146 contribuciones; reconstruccion correcta,222.96
+Prediccion individual ml_refinado,APROBADO,Inferencia y Top-3 visualizados,56.278
+Explicabilidad SHAP ml_refinado,APROBADO,146 contribuciones; reconstruccion correcta,82.138
+Prediccion individual dl_refinado,APROBADO,Inferencia y Top-3 visualizados,56.397
+Explicabilidad SHAP dl_refinado,APROBADO,4 contribuciones; reconstruccion correcta,82.414
+Planificacion masiva,APROBADO,Carga CSV y plantilla disponibles,35.059
+Comparacion simultanea,APROBADO,Comparacion de tres modelos verificada,63.994
+Rendimiento experimental,APROBADO,"Metricas VAL, TEST retrospectivo y analisis de errores visualizados",808.97
+Monitoreo avanzado,APROBADO,"Monitoreo tecnico, predictivo y evaluador etiquetado disponibles",71.156

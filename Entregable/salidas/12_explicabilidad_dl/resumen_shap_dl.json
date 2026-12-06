@@ -1,0 +1,16 @@
+{
+  "modelo": "dl_refinado",
+  "metodo": "SHAP exacto para cuatro grupos",
+  "referencia": "TRAIN 2022-2023",
+  "registros_referencia": 128,
+  "particion_explicada": "VAL 2024",
+  "registros_explicados": 120,
+  "grupos": 4,
+  "coaliciones_por_registro": 16,
+  "semilla": 42,
+  "error_maximo_reconstruccion": 9.5367431640625e-07,
+  "error_medio_reconstruccion": 2.572933833026407e-07,
+  "tiempo_total_segundos": 0.4812225839996245,
+  "test_2025_utilizado": false,
+  "interpretacion": "Contribuciones al logit, no causalidad"
+}

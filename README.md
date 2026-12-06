@@ -1,4 +1,4 @@
-# Cuidémonos_IA v2.0 (SafeTogether_AI)
+# Cuidémonos_IA v2.1 (SafeTogether_AI)
 
 Sistema académico de inteligencia artificial para apoyar
 la planificación preventiva de actividades mineras mediante
@@ -11,7 +11,7 @@ la clasificación de mecanismos de accidentes reportados.
 - Evaluación: Sumativa 2 - Semana 9.
 - Autor: Fernando Videla Maturana.
 - Equipo: 15.
-- Versión: 2.0.
+- Versión: 2.1.
 - Año: 2026.
 
 ## 1. Objetivo del proyecto
@@ -464,3 +464,95 @@ original ni archivos externos a la copia descargada.
 
 La verificación se realizó utilizando el entorno
 Python existente en macOS ARM64.
+
+## 19. Version final v2.1 - Sumativa 2
+
+Esta seccion actualiza los resultados y alcances
+descritos anteriormente para la version 2.0.
+
+### Mejoras incorporadas
+
+- Evaluacion retrospectiva TEST 2025.
+- Evaluacion de tres modelos congelados.
+- Curvas ROC y Precision-Recall.
+- Analisis avanzado de errores por clase.
+- SHAP agrupado exacto para Deep Learning.
+- 120 explicaciones neuronales verificadas.
+- Monitoreo predictivo mediante Jensen-Shannon.
+- Evaluacion con nuevos datos etiquetados.
+- Pruebas automaticas Streamlit AppTest.
+- Instalador de entorno virtual.
+- Dependencias reproducibles.
+
+### Resultados TEST 2025 retrospectivo
+
+| Modelo | Accuracy | F1 macro |
+|---|---:|---:|
+| ML original | 0.75816 | 0.58088 |
+| ML refinado | 0.75844 | 0.58360 |
+| DL refinado | 0.75623 | 0.57681 |
+
+No se modificaron los modelos a partir de estos
+resultados. La evaluacion no constituye una
+validacion externa independiente.
+
+### Verificacion final
+
+- 25 pruebas de integracion aprobadas.
+- 9 pruebas de monitoreo aprobadas.
+- 11 pruebas de frontend aprobadas.
+- Total: 45 de 45 pruebas aprobadas.
+- 150 solicitudes de benchmark.
+- Capacidad maxima probada: 5000 registros.
+
+Verificado en el entorno original Conda y en
+un entorno virtual nuevo con Python 3.12.7,
+macOS ARM64 y PyArrow 21.0.0.
+
+Se detecto una incompatibilidad entre PyArrow
+26.0.1 y NumPy 1.26.4, corregida fijando
+PyArrow 21.0.0 en requirements.txt.
+
+### Instalacion y ejecucion
+
+    bash instalar_entorno.sh
+    source .venv/bin/activate
+    bash ejecutar_v2.sh app
+
+Aplicacion local:
+
+http://localhost:8502
+
+### Ejecutar todas las pruebas
+
+    bash ejecutar_v2.sh verificar
+
+### Comandos adicionales
+
+    bash ejecutar_v2.sh evaluar
+    bash ejecutar_v2.sh shap
+    bash ejecutar_v2.sh errores
+    bash ejecutar_v2.sh monitoreo
+    bash ejecutar_v2.sh frontend
+
+### Evidencias adicionales
+
+- Entregable/salidas/11_evaluacion_complementaria/
+- Entregable/salidas/12_explicabilidad_dl/
+- Entregable/salidas/13_analisis_errores/
+- Entregable/salidas/14_monitoreo_avanzado/
+- Entregable/salidas/15_pruebas_frontend/
+
+### Limitaciones
+
+La aplicacion y los modelos pueden ejecutarse
+desde los artefactos procesados.
+
+La reconstruccion automatica del CSV curado
+original desde la fuente MSHA no fue verificada.
+
+El sistema no estima riesgo absoluto de accidentes
+ni sustituye evaluaciones profesionales de seguridad.
+
+Los resultados requieren validacion independiente
+y adaptacion al contexto minero chileno.

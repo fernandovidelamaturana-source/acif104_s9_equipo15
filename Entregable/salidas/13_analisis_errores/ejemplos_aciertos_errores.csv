@@ -1,0 +1,31 @@
+modelo,fila_test,clase_real,clase_predicha,correcto,puntuacion_maxima
+ml_original,955,Maquinaria,Maquinaria,True,0.9897035138288524
+ml_original,1128,Maquinaria,Maquinaria,True,0.9897035138288524
+ml_original,1141,Maquinaria,Maquinaria,True,0.9897035138288524
+ml_original,1287,Maquinaria,Maquinaria,True,0.9897035138288524
+ml_original,1395,Maquinaria,Maquinaria,True,0.9897035138288524
+ml_original,3177,Manipulacion de materiales,Herramientas manuales no motorizadas,False,0.9895210454687284
+ml_original,1274,Manipulacion de materiales,Herramientas manuales no motorizadas,False,0.9893410718402088
+ml_original,3354,Resbalones o caidas de personas,Herramientas manuales no motorizadas,False,0.987633621097486
+ml_original,1361,Manipulacion de materiales,Herramientas manuales no motorizadas,False,0.9872353494536192
+ml_original,2223,Trastornos por trauma repetitivo,Herramientas manuales no motorizadas,False,0.986630428709998
+ml_refinado,2333,Herramientas manuales no motorizadas,Herramientas manuales no motorizadas,True,0.99986565
+ml_refinado,2638,Herramientas manuales no motorizadas,Herramientas manuales no motorizadas,True,0.99986565
+ml_refinado,1013,Herramientas manuales no motorizadas,Herramientas manuales no motorizadas,True,0.99986327
+ml_refinado,1441,Herramientas manuales no motorizadas,Herramientas manuales no motorizadas,True,0.99986327
+ml_refinado,1808,Herramientas manuales no motorizadas,Herramientas manuales no motorizadas,True,0.99986327
+ml_refinado,3191,Manipulacion de materiales,Izaje,False,0.99239385
+ml_refinado,3177,Manipulacion de materiales,Herramientas manuales no motorizadas,False,0.9918433
+ml_refinado,1274,Manipulacion de materiales,Herramientas manuales no motorizadas,False,0.9916769
+ml_refinado,3354,Resbalones o caidas de personas,Herramientas manuales no motorizadas,False,0.9890816
+ml_refinado,2223,Trastornos por trauma repetitivo,Herramientas manuales no motorizadas,False,0.988955
+dl_refinado,3069,Maquinaria,Maquinaria,True,0.9994562
+dl_refinado,688,Maquinaria,Maquinaria,True,0.9993937
+dl_refinado,945,Maquinaria,Maquinaria,True,0.99931145
+dl_refinado,1152,Maquinaria,Maquinaria,True,0.99931145
+dl_refinado,1257,Maquinaria,Maquinaria,True,0.99931145
+dl_refinado,2172,Transporte motorizado,Maquinaria,False,0.9983418
+dl_refinado,1932,Clasificaciones poco frecuentes,Transporte motorizado,False,0.9970124
+dl_refinado,938,Incendios,Maquinaria,False,0.9961604
+dl_refinado,1361,Manipulacion de materiales,Herramientas manuales no motorizadas,False,0.9948191
+dl_refinado,1274,Manipulacion de materiales,Herramientas manuales no motorizadas,False,0.99321014

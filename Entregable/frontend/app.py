@@ -28,7 +28,7 @@ from backend.motor import (
 )
 
 st.set_page_config(
-    page_title="Cuidémonos IA 2.0",
+    page_title="Cuidémonos IA 2.1",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -62,7 +62,7 @@ st.markdown("""
 
 st.markdown("""
 <div class="hero">
-<h1>🛡️ Cuidémonos_IA 2.0</h1>
+<h1>🛡️ Cuidémonos_IA 2.1</h1>
 <p>Sistema inteligente de apoyo a la planificación
 preventiva de actividades mineras</p>
 <p>Machine Learning · Deep Learning · Explicabilidad</p>
@@ -92,7 +92,7 @@ LABELS = {
 }
 
 st.sidebar.title("Cuidémonos IA")
-st.sidebar.caption("Versión académica 2.0")
+st.sidebar.caption("Versión académica 2.1")
 
 modulo = st.sidebar.radio(
     "Módulos del sistema",
@@ -126,8 +126,8 @@ elif modelo == "ml_refinado":
         "Reducción de coeficientes activos: 68,66 %."
     )
     st.sidebar.caption(
-        "Pendiente de evaluación independiente "
-        "con nuevos datos."
+        "Evaluación retrospectiva TEST 2025 disponible. "
+        "Pendiente de validación externa independiente."
     )
 
 elif modelo == "dl_refinado":
@@ -139,8 +139,8 @@ elif modelo == "dl_refinado":
         "Reducción de parámetros: 49,94 %."
     )
     st.sidebar.caption(
-        "Pendiente de evaluación independiente "
-        "con nuevos datos."
+        "Evaluación retrospectiva TEST 2025 disponible. "
+        "Pendiente de validación externa independiente."
     )
 
 st.sidebar.divider()
@@ -287,76 +287,91 @@ if modulo == "Planificación individual":
             st.divider()
             st.subheader("Explicabilidad del modelo")
 
-            if modelo == "dl_refinado":
+            if st.button("Explicar predicción"):
 
-                st.info(
-                    "La explicación SHAP lineal "
-                    "está disponible para los dos "
-                    "modelos de regresión logística."
+                try:
+
+                    tabla, resumen = explicar_shap(
+                        entrada, modelo
+                    )
+
+                    st.session_state[
+                        "shap_resultado"
+                    ] = (tabla, resumen)
+
+                except Exception as error:
+
+                    st.error(str(error))
+
+            explicacion = st.session_state.get(
+                "shap_resultado"
+            )
+
+            if explicacion is not None:
+
+                tabla, resumen = explicacion
+
+                st.write(
+                    "Clase explicada:",
+                    resumen["clase"]
                 )
 
-            else:
+                if modelo == "dl_refinado":
 
-                if st.button("Explicar predicción"):
+                    st.info(
+                        "SHAP exacto agrupado: cuatro variables, "
+                        "16 coaliciones y 128 registros TRAIN "
+                        "como referencia."
+                    )
 
-                    try:
+                else:
 
-                        tabla, resumen = explicar_shap(
-                            entrada, modelo
-                        )
+                    st.info(
+                        "SHAP lineal sobre las 146 "
+                        "características One-Hot."
+                    )
 
-                        st.session_state[
-                            "shap_resultado"
-                        ] = (tabla, resumen)
+                grafico = tabla.head(12).set_index(
+                    "caracteristica"
+                )["valor_shap"]
 
-                    except Exception as error:
+                st.bar_chart(grafico)
 
-                        st.error(str(error))
-
-                explicacion = st.session_state.get(
-                    "shap_resultado"
+                st.dataframe(
+                    tabla.head(15),
+                    use_container_width=True,
+                    hide_index=True
                 )
 
-                if explicacion is not None:
+                columnas_shap = st.columns(3)
 
-                    tabla, resumen = explicacion
+                columnas_shap[0].metric(
+                    "Valor base",
+                    f"{resumen['valor_base']:.4f}"
+                )
 
-                    st.write(
-                        "Clase explicada:",
-                        resumen["clase"]
-                    )
+                columnas_shap[1].metric(
+                    "Logit explicado",
+                    f"{resumen['logit']:.4f}"
+                )
 
-                    grafico = tabla.head(12).set_index(
-                        "caracteristica"
-                    )["valor_shap"]
+                columnas_shap[2].metric(
+                    "Error reconstrucción",
+                    f"{resumen['error_reconstruccion']:.2e}"
+                )
 
-                    st.bar_chart(grafico)
+                st.caption(
+                    "Los valores positivos aumentan el logit "
+                    "de la clase explicada y los negativos "
+                    "lo disminuyen. Referencia TRAIN 2022-2023. "
+                    "Las contribuciones no representan causalidad."
+                )
 
-                    st.dataframe(
-                        tabla.head(15),
-                        use_container_width=True,
-                        hide_index=True
-                    )
-
-                    st.metric(
-                        "Error de reconstrucción",
-                        f"{resumen['error_reconstruccion']:.2e}"
-                    )
-
-                    st.caption(
-                        "SHAP lineal con referencia "
-                        "marginal TRAIN 2022-2023. "
-                        "Los valores positivos aumentan "
-                        "el logit de la clase y los "
-                        "negativos lo disminuyen. "
-                        "No representan relaciones causales."
-                    )
-
-                    descargar(
-                        tabla,
-                        "explicacion_shap.csv",
-                        "desc_shap"
-                    )
+                descargar(
+                    tabla,
+                    "explicacion_shap.csv",
+                    "desc_shap"
+                )
 
         else:
 
@@ -655,6 +670,72 @@ elif modulo == "Rendimiento experimental":
         )
 
         st.divider()
+        st.subheader(
+            "Evaluación complementaria TEST 2025"
+        )
+
+        retrospectivo = pd.read_csv(
+            BASE / "salidas/11_evaluacion_complementaria"
+            / "comparacion_test_complementaria.csv"
+        )
+
+        st.dataframe(
+            retrospectivo,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.caption(
+            "Evaluación retrospectiva de modelos congelados. "
+            "Sin reentrenamiento ni selección de modelos. "
+            "No constituye validación externa independiente."
+        )
+
+        st.subheader("Análisis avanzado de errores")
+
+        errores_modelos = pd.read_csv(
+            BASE / "salidas/13_analisis_errores"
+            / "resumen_errores_modelos.csv"
+        )
+
+        st.dataframe(
+            errores_modelos,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.warning(
+            "Los tres modelos presentan limitaciones "
+            "en clases minoritarias. Una puntuación alta "
+            "no garantiza que la predicción sea correcta."
+        )
+
+        for archivo in [
+            "comparacion_f1_por_clase.png",
+            "rendimiento_clases_minoritaria.png",
+            "puntuacion_vs_acierto.png"
+        ]:
+
+            with st.expander(archivo):
+
+                st.image(
+                    str(
+                        BASE / "salidas/13_analisis_errores"
+                        / archivo
+                    ),
+                    use_column_width=True
+                )
+
+        with st.expander("Importancia SHAP de Deep Learning"):
+
+            st.image(
+                str(
+                    BASE / "salidas/12_explicabilidad_dl"
+                    / "importancia_global_dl.png"
+                ),
+                use_column_width=True
+            )
+
         st.subheader("Evidencias del refinamiento")
 
         graficos = [
@@ -791,9 +872,213 @@ elif modulo == "Monitoreo del sistema":
             "No se almacenan las actividades ingresadas."
         )
 
+    st.divider()
+
+    st.subheader("Monitoreo predictivo")
+
+    from backend.monitoreo import (
+        resumen_predictivo,
+        evaluar_etiquetados
+    )
+
+    if not eventos.empty:
+
+        correctos = eventos[
+            eventos["estado"] == "ok"
+        ]
+
+        if not correctos.empty:
+
+            st.metric(
+                "Latencia P95",
+                f"{correctos['latencia_ms'].quantile(0.95):.2f} ms"
+            )
+
+    resumen, distribucion = resumen_predictivo(
+        modelo
+    )
+
+    if resumen is None:
+
+        st.info(
+            "Todavía no existen predicciones "
+            "registradas para este modelo."
+        )
+
+    else:
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Registros monitoreados",
+            resumen["registros"]
+        )
+
+        c2.metric(
+            "Puntuaciones inferiores al 50 %",
+            f"{resumen['proporcion_puntuacion_baja']:.1%}"
+        )
+
+        c3.metric(
+            "Distancia Jensen-Shannon",
+            f"{resumen['distancia_jensen_shannon']:.4f}"
+        )
+
+        st.write(
+            "Estado:",
+            resumen["estado"]
+        )
+
+        st.bar_chart(
+            distribucion.set_index(
+                "mecanismo"
+            )
+        )
+
+        st.caption(
+            "Comparación con las predicciones de VAL 2024. "
+            "La alerta utiliza una distancia de 0,20 y un "
+            "mínimo descriptivo de 100 registros. "
+            "Incluye pruebas y solicitudes locales. "
+            "No demuestra degradación predictiva ni riesgo "
+            "operacional sin etiquetas reales."
+        )
+
+    st.divider()
+
+    st.subheader(
+        "Evaluación con nuevos datos etiquetados"
+    )
+
+    st.write(
+        "Carga un CSV con los cuatro campos predictivos "
+        "y una columna adicional Y_MODELO. "
+        "Esta columna debe contener la categoría real "
+        "del accidente reportado."
+    )
+
+    plantilla_etiquetada = pd.DataFrame([{
+        **{
+            campo: categorias[campo][0]
+            for campo in CAMPOS
+        },
+        "Y_MODELO": ""
+    }])
+
+    st.download_button(
+        "Descargar plantilla para evaluación",
+        data=plantilla_etiquetada.to_csv(
+            index=False
+        ).encode("utf-8-sig"),
+        file_name="plantilla_evaluacion.csv",
+        mime="text/csv"
+    )
+
+    st.caption(
+        "Etiquetas admitidas: códigos enteros de 0 a 11 "
+        "o nombres originales del mapa de clases."
+    )
+
+    from backend.motor import nombres_clases, TRADUCCIONES
+
+    with st.expander("Consultar mapa de etiquetas"):
+
+        st.dataframe(
+            pd.DataFrame({
+                "codigo": range(12),
+                "clase_original": nombres_clases(),
+                "mecanismo": TRADUCCIONES
+            }),
+            hide_index=True
+        )
+
+    etiquetados = st.file_uploader(
+        "CSV con resultados reales",
+        type=["csv"],
+        key="evaluacion_etiquetada"
+    )
+
+    if etiquetados is not None:
+
+        try:
+
+            if etiquetados.size > 5 * 1024 * 1024:
+                raise ValueError(
+                    "Archivo superior a 5 MiB"
+                )
+
+            contenido = etiquetados.getvalue().decode(
+                "utf-8-sig"
+            )
+
+            encabezados = next(
+                csv.reader(io.StringIO(contenido))
+            )
+
+            if len(encabezados) != len(set(encabezados)):
+                raise ValueError(
+                    "Columnas duplicadas"
+                )
+
+            datos_eval = pd.read_csv(
+                io.StringIO(contenido),
+                dtype=str,
+                keep_default_na=False,
+                nrows=MAX_FILAS + 1
+            )
+
+            if st.button("Evaluar desempeño etiquetado"):
+
+                resultado, matriz = evaluar_etiquetados(
+                    datos_eval,
+                    modelo
+                )
+
+                columnas = st.columns(4)
+
+                for i, campo in enumerate([
+                    "accuracy",
+                    "precision_macro",
+                    "recall_macro",
+                    "f1_macro"
+                ]):
+
+                    columnas[i].metric(
+                        campo,
+                        f"{resultado[campo]:.2%}"
+                    )
+
+                st.write(
+                    "Registros evaluados:",
+                    resultado["registros"]
+                )
+
+                st.write(
+                    "Clases reales presentes:",
+                    resultado["clases_reales_presentes"],
+                    "de 12"
+                )
+
+                st.dataframe(matriz)
+
+                st.caption(
+                    "Las métricas macro incluyen las 12 clases. "
+                    "Una clase ausente recibe valor cero cuando "
+                    "la métrica no está definida. "
+                    "No se realiza reentrenamiento ni se "
+                    "verifica automáticamente la procedencia "
+                    "o independencia de los datos aportados."
+                )
+
+        except Exception as error:
+
+            st.error(str(error))
+
+
+
 st.divider()
 
 st.caption(
-    "Cuidémonos_IA 2.0 | Prototipo académico UNAB | "
+    "Cuidémonos_IA 2.1 | Prototipo académico UNAB | "
     "MSHA 2022-2025 | Fernando Videla Maturana"
 )

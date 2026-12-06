@@ -1,0 +1,71 @@
+{
+  "fecha_utc": "2026-12-06T00:16:23.297620+00:00",
+  "proyecto": "Cuidemonos IA v2.0",
+  "registros_test": 3614,
+  "caracteristicas": 146,
+  "clases": 12,
+  "evaluacion": "Retrospectiva complementaria",
+  "test_consultado_en_fase_anterior": true,
+  "nueva_validacion_externa_independiente": false,
+  "modelos_reentrenados": false,
+  "seleccion_hiperparametros_en_este_script": false,
+  "politica": "No utilizar estos resultados para seleccionar o ajustar modelos",
+  "artefactos_sin_modificaciones": true,
+  "sha256_artefactos": {
+    "ml_original": "fe08b415bda9dc0d5e317b40ea79c36fd3e4cb8b91d3b1be591367e06accb191",
+    "ml_refinado": "1b227e2efff1643016761606af0db4ba3566b0ffa1ed1179e2f149e1cfe6811c",
+    "dl_refinado": "0b09647863ba0dacc34c0d91147779bdac32ad9caae7d37f24e9bec81babaa55",
+    "preprocesador": "99c1ec8f172d047d63266a685667b060210967dfb4e5fcbe7df7960c7ac23154",
+    "configuracion_dl": "a0acbaf62b5284e986e9df28eefc51555c994b7bd6dc6484ac3c1dfe92f7f5c1"
+  },
+  "resultados": [
+    {
+      "modelo": "ml_original",
+      "particion": "TEST 2025 retrospectivo",
+      "registros": 3614,
+      "accuracy": 0.7581627006087438,
+      "balanced_accuracy": 0.5663836507287486,
+      "precision_macro": 0.674766670335369,
+      "recall_macro": 0.5663836507287486,
+      "f1_macro": 0.5808771080433133,
+      "f1_weighted": 0.7399056267306077,
+      "auc_macro": 0.913335760707649,
+      "average_precision_macro": 0.5803450023558123,
+      "top3_accuracy": 0.9167127836192585,
+      "log_loss": 0.8252273584024454,
+      "tiempo_carga_inferencia_ms": 63.75133400433697
+    },
+    {
+      "modelo": "ml_refinado",
+      "particion": "TEST 2025 retrospectivo",
+      "registros": 3614,
+      "accuracy": 0.7584394023242944,
+      "balanced_accuracy": 0.5697019492839906,
+      "precision_macro": 0.6350680757429441,
+      "recall_macro": 0.5697019492839906,
+      "f1_macro": 0.5835989433635969,
+      "f1_weighted": 0.7410042909576567,
+      "auc_macro": 0.9141422911933813,
+      "average_precision_macro": 0.5753375099748005,
+      "top3_accuracy": 0.9172661870503597,
+      "log_loss": 0.8284236387277644,
+      "tiempo_carga_inferencia_ms": 0.6543339986819774
+    },
+    {
+      "modelo": "dl_refinado",
+      "particion": "TEST 2025 retrospectivo",
+      "registros": 3614,
+      "accuracy": 0.7562257885998893,
+      "balanced_accuracy": 0.5644384251932831,
+      "precision_macro": 0.625220163779954,
+      "recall_macro": 0.5644384251932831,
+      "f1_macro": 0.5768074911545331,
+      "f1_weighted": 0.73842499871449,
+      "auc_macro": 0.9132891432721327,
+      "average_precision_macro": 0.5746315739140514,
+      "top3_accuracy": 0.9183729939125622,
+      "log_loss": 0.8301429728380877,
+      "tiempo_carga_inferencia_ms": 3.4908749803435057
+    }
+  ]
+}

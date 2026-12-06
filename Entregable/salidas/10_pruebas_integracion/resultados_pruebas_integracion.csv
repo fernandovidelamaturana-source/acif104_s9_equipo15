@@ -1,25 +1,26 @@
 prueba,categoria,estado,detalle,tiempo_ms
-Inferencia individual ml_original,Inferencia,APROBADO,1 filas; 12 clases; probabilidades y Top-3 correctos,3.457
-Inferencia masiva ml_original,Inferencia,APROBADO,100 filas; 12 clases; probabilidades y Top-3 correctos,6.273
-Repetibilidad ml_original,Fiabilidad,APROBADO,Predicciones repetibles,37.747
-Inferencia individual ml_refinado,Inferencia,APROBADO,1 filas; 12 clases; probabilidades y Top-3 correctos,3.019
-Inferencia masiva ml_refinado,Inferencia,APROBADO,100 filas; 12 clases; probabilidades y Top-3 correctos,2.825
-Repetibilidad ml_refinado,Fiabilidad,APROBADO,Predicciones repetibles,3.333
-Inferencia individual dl_refinado,Inferencia,APROBADO,1 filas; 12 clases; probabilidades y Top-3 correctos,4.614
-Inferencia masiva dl_refinado,Inferencia,APROBADO,100 filas; 12 clases; probabilidades y Top-3 correctos,2.525
-Repetibilidad dl_refinado,Fiabilidad,APROBADO,Predicciones repetibles,3.964
-Rechazo de trimestre invalido,Validacion,APROBADO,Categoria no reconocida en TRIMESTRE. Filas: [1],1.386
-Rechazo de categoria desconocida,Validacion,APROBADO,Categoria no reconocida en ACTIVITY. Filas: [1],0.318
-Rechazo de columna faltante,Validacion,APROBADO,Campos faltantes: SUBUNIT,0.102
-Rechazo de texto vacio,Validacion,APROBADO,Categoria no reconocida en MINING_EQUIP. Filas: [1],0.519
-Rechazo de valor nulo,Validacion,APROBADO,Existen valores vacios en MINING_EQUIP,0.405
-Rechazo de tabla sin registros,Validacion,APROBADO,No existen registros,0.03
-Rechazo de columnas duplicadas,Validacion,APROBADO,Existen columnas duplicadas,0.025
+Inferencia individual ml_original,Inferencia,APROBADO,1 filas; 12 clases; probabilidades y Top-3 correctos,5.201
+Inferencia masiva ml_original,Inferencia,APROBADO,100 filas; 12 clases; probabilidades y Top-3 correctos,2.887
+Repetibilidad ml_original,Fiabilidad,APROBADO,Predicciones repetibles,3.977
+Inferencia individual ml_refinado,Inferencia,APROBADO,1 filas; 12 clases; probabilidades y Top-3 correctos,2.401
+Inferencia masiva ml_refinado,Inferencia,APROBADO,100 filas; 12 clases; probabilidades y Top-3 correctos,2.576
+Repetibilidad ml_refinado,Fiabilidad,APROBADO,Predicciones repetibles,3.328
+Inferencia individual dl_refinado,Inferencia,APROBADO,1 filas; 12 clases; probabilidades y Top-3 correctos,17.53
+Inferencia masiva dl_refinado,Inferencia,APROBADO,100 filas; 12 clases; probabilidades y Top-3 correctos,2.675
+Repetibilidad dl_refinado,Fiabilidad,APROBADO,Predicciones repetibles,3.761
+Rechazo de trimestre invalido,Validacion,APROBADO,Categoria no reconocida en TRIMESTRE. Filas: [1],0.616
+Rechazo de categoria desconocida,Validacion,APROBADO,Categoria no reconocida en ACTIVITY. Filas: [1],0.263
+Rechazo de columna faltante,Validacion,APROBADO,Campos faltantes: SUBUNIT,0.096
+Rechazo de texto vacio,Validacion,APROBADO,Categoria no reconocida en MINING_EQUIP. Filas: [1],0.498
+Rechazo de valor nulo,Validacion,APROBADO,Existen valores vacios en MINING_EQUIP,0.395
+Rechazo de tabla sin registros,Validacion,APROBADO,No existen registros,0.039
+Rechazo de columnas duplicadas,Validacion,APROBADO,Existen columnas duplicadas,0.394
 Rechazo de 5001 registros,Validacion,APROBADO,Maximo permitido: 5000 registros,0.008
 Rechazo de modelo no autorizado,Validacion,APROBADO,Modelo no autorizado,0.001
-Aceptacion del limite de 5000 registros,Escalabilidad,APROBADO,5000 filas; 12 clases; probabilidades y Top-3 correctos,68.838
-Reconstruccion SHAP ml_original,Explicabilidad,APROBADO,Error de reconstruccion: 2.84e-08,4.09
-Reconstruccion SHAP ml_refinado,Explicabilidad,APROBADO,Error de reconstruccion: 1.19e-07,2.845
-Importacion y exportacion CSV,Integracion,APROBADO,Importacion y exportacion CSV correctas,9.513
-Consulta de metricas historicas,Integracion,APROBADO,Metricas historicas consistentes,0.932
-Bitacora de operaciones y errores,Monitoreo,APROBADO,Operacion correcta y error registrados; sin almacenar entradas,3.248
+Aceptacion del limite de 5000 registros,Escalabilidad,APROBADO,5000 filas; 12 clases; probabilidades y Top-3 correctos,27.403
+Reconstruccion SHAP ml_original,Explicabilidad,APROBADO,Error de reconstruccion: 2.84e-08,4.276
+Reconstruccion SHAP ml_refinado,Explicabilidad,APROBADO,Error de reconstruccion: 1.19e-07,2.643
+Reconstruccion SHAP dl_refinado,Explicabilidad,APROBADO,SHAP neuronal agrupado verificado,4.521
+Importacion y exportacion CSV,Integracion,APROBADO,Importacion y exportacion CSV correctas,3.677
+Consulta de metricas historicas,Integracion,APROBADO,Metricas historicas consistentes,0.824
+Bitacora de operaciones y errores,Monitoreo,APROBADO,Operacion correcta y error registrados; sin almacenar entradas,3.169

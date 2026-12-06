@@ -9,3 +9,4 @@ shap==0.46.0
 streamlit==1.37.1
 joblib==1.4.2
 imbalanced-learn==0.12.3
+pyarrow==21.0.0

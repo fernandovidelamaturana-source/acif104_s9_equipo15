@@ -1,0 +1,53 @@
+{
+  "particion": "TEST 2025 retrospectivo",
+  "registros": 3614,
+  "modelos": 3,
+  "criterios_frecuencia_train": {
+    "minoritaria": "Menos de 200 registros",
+    "intermedia": "Entre 200 y 999 registros",
+    "frecuente": "1000 registros o mas"
+  },
+  "umbral_descriptivo_puntuacion_alta": 0.75,
+  "resultados_modelos": [
+    {
+      "modelo": "ml_original",
+      "registros": 3614,
+      "aciertos": 2740,
+      "errores": 874,
+      "tasa_error": 0.24183729939125623,
+      "errores_con_puntuacion_alta": 178,
+      "clases_f1_cero": 1,
+      "clases_f1_menor_050": 5
+    },
+    {
+      "modelo": "ml_refinado",
+      "registros": 3614,
+      "aciertos": 2741,
+      "errores": 873,
+      "tasa_error": 0.2415605976757056,
+      "errores_con_puntuacion_alta": 198,
+      "clases_f1_cero": 1,
+      "clases_f1_menor_050": 5
+    },
+    {
+      "modelo": "dl_refinado",
+      "registros": 3614,
+      "aciertos": 2733,
+      "errores": 881,
+      "tasa_error": 0.24377421140011069,
+      "errores_con_puntuacion_alta": 205,
+      "clases_f1_cero": 1,
+      "clases_f1_menor_050": 5
+    }
+  ],
+  "acuerdo_entre_modelos": {
+    "registros": 3614,
+    "acuerdo_total": 3520,
+    "desacuerdo": 94,
+    "tres_modelos_correctos": 2704,
+    "ningun_modelo_correcto": 848
+  },
+  "reentrenamiento": false,
+  "seleccion_modelos": false,
+  "uso_operacional_validado": false
+}

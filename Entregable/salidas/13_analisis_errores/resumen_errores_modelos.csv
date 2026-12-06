@@ -1,0 +1,4 @@
+modelo,registros,aciertos,errores,tasa_error,errores_con_puntuacion_alta,clases_f1_cero,clases_f1_menor_050
+ml_original,3614,2740,874,0.24183729939125623,178,1,5
+ml_refinado,3614,2741,873,0.2415605976757056,198,1,5
+dl_refinado,3614,2733,881,0.24377421140011069,205,1,5

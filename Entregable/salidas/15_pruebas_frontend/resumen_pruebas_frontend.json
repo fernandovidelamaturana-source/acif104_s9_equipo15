@@ -1,0 +1,11 @@
+{
+  "version": "2.1",
+  "herramienta": "Streamlit AppTest",
+  "total_pruebas": 11,
+  "aprobadas": 11,
+  "fallidas": 0,
+  "modulos": 5,
+  "modelos": 3,
+  "test_2025_reprocesado": false,
+  "nota": "Las pruebas de archivos verifican la presencia de los componentes de carga. La importacion CSV se verifica aparte en las pruebas de integracion."
+}

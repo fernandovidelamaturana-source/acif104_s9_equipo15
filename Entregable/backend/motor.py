@@ -393,6 +393,26 @@ def predecir(datos, nombre="ml_original",
 
         estado = "ok"
 
+        if guardar_log:
+
+            try:
+
+                from backend.monitoreo import (
+                    registrar_predicciones
+                )
+
+                registrar_predicciones(
+                    nombre, prob
+                )
+
+            except OSError as error:
+
+                import warnings
+
+                warnings.warn(
+                    f"No se pudo registrar monitoreo: {error}"
+                )
+
         return salida, prob
 
     finally:
@@ -420,6 +440,13 @@ def predecir(datos, nombre="ml_original",
 
 
 def explicar_shap(datos, nombre="ml_original"):
+
+    if nombre == "dl_refinado":
+
+        from backend.explicabilidad_dl import explicar_shap_dl
+
+        return explicar_shap_dl(datos)
+
 
     if nombre not in [
         "ml_original", "ml_refinado"

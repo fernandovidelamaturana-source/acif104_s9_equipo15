@@ -1,0 +1,31 @@
+modelo,clase_real_id,clase_predicha_id,clase_real,clase_predicha,cantidad,proporcion_clase_real
+dl_refinado,10,3,Resbalones o caidas de personas,Manipulacion de materiales,131,0.17969821673525377
+dl_refinado,3,10,Manipulacion de materiales,Resbalones o caidas de personas,69,0.06182795698924731
+dl_refinado,8,3,Clasificaciones poco frecuentes,Manipulacion de materiales,59,0.2783018867924528
+dl_refinado,7,10,Otros mecanismos,Resbalones o caidas de personas,54,0.35064935064935066
+dl_refinado,7,3,Otros mecanismos,Manipulacion de materiales,44,0.2857142857142857
+dl_refinado,9,3,Transporte motorizado,Manipulacion de materiales,38,0.125
+dl_refinado,11,10,Pisar o arrodillarse sobre objetos,Resbalones o caidas de personas,38,0.7755102040816326
+dl_refinado,8,10,Clasificaciones poco frecuentes,Resbalones o caidas de personas,32,0.1509433962264151
+dl_refinado,1,3,Trastornos por trauma repetitivo,Manipulacion de materiales,31,0.43661971830985913
+dl_refinado,6,3,Maquinaria,Manipulacion de materiales,28,0.07446808510638298
+ml_original,10,3,Resbalones o caidas de personas,Manipulacion de materiales,131,0.17969821673525377
+ml_original,3,10,Manipulacion de materiales,Resbalones o caidas de personas,75,0.06720430107526881
+ml_original,8,3,Clasificaciones poco frecuentes,Manipulacion de materiales,60,0.2830188679245283
+ml_original,7,10,Otros mecanismos,Resbalones o caidas de personas,55,0.35714285714285715
+ml_original,7,3,Otros mecanismos,Manipulacion de materiales,44,0.2857142857142857
+ml_original,9,3,Transporte motorizado,Manipulacion de materiales,39,0.12828947368421054
+ml_original,11,10,Pisar o arrodillarse sobre objetos,Resbalones o caidas de personas,38,0.7755102040816326
+ml_original,6,3,Maquinaria,Manipulacion de materiales,34,0.09042553191489362
+ml_original,8,10,Clasificaciones poco frecuentes,Resbalones o caidas de personas,34,0.16037735849056603
+ml_original,1,3,Trastornos por trauma repetitivo,Manipulacion de materiales,32,0.4507042253521127
+ml_refinado,10,3,Resbalones o caidas de personas,Manipulacion de materiales,127,0.17421124828532236
+ml_refinado,3,10,Manipulacion de materiales,Resbalones o caidas de personas,72,0.06451612903225806
+ml_refinado,8,3,Clasificaciones poco frecuentes,Manipulacion de materiales,56,0.2641509433962264
+ml_refinado,7,10,Otros mecanismos,Resbalones o caidas de personas,55,0.35714285714285715
+ml_refinado,7,3,Otros mecanismos,Manipulacion de materiales,44,0.2857142857142857
+ml_refinado,9,3,Transporte motorizado,Manipulacion de materiales,39,0.12828947368421054
+ml_refinado,11,10,Pisar o arrodillarse sobre objetos,Resbalones o caidas de personas,37,0.7551020408163265
+ml_refinado,8,10,Clasificaciones poco frecuentes,Resbalones o caidas de personas,34,0.16037735849056603
+ml_refinado,6,3,Maquinaria,Manipulacion de materiales,33,0.08776595744680851
+ml_refinado,1,3,Trastornos por trauma repetitivo,Manipulacion de materiales,31,0.43661971830985913

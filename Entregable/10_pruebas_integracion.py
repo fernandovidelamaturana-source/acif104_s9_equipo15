@@ -25,6 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 import backend.motor as motor
+import backend.monitoreo as monitoreo
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE / "salidas/10_pruebas_integracion"
@@ -265,6 +266,7 @@ def comprobar_csv():
 def comprobar_monitoreo():
 
     log_original = motor.LOG
+    ruta_predictiva_original = monitoreo.RUTA
 
     try:
 
@@ -272,6 +274,10 @@ def comprobar_monitoreo():
 
             motor.LOG = (
                 Path(temporal) / "prueba.jsonl"
+            )
+
+            monitoreo.RUTA = (
+                Path(temporal) / "predicciones.jsonl"
             )
 
             motor.predecir(entrada)
@@ -311,6 +317,7 @@ def comprobar_monitoreo():
     finally:
 
         motor.LOG = log_original
+        monitoreo.RUTA = ruta_predictiva_original
 
     return (
         "Operacion correcta y error registrados; "
@@ -448,6 +455,34 @@ for nombre in [
         "Explicabilidad",
         lambda n=nombre: comprobar_shap(n)
     )
+
+def comprobar_shap_neuronal():
+
+    tabla, resumen = motor.explicar_shap(
+        entrada, "dl_refinado"
+    )
+
+    assert len(tabla) == 4
+
+    assert np.isfinite(
+        tabla["valor_shap"]
+    ).all()
+
+    assert resumen["coaliciones"] == 16
+
+    assert resumen["filas_referencia"] == 128
+
+    assert resumen["error_reconstruccion"] < 1e-5
+
+    return "SHAP neuronal agrupado verificado"
+
+
+ejecutar(
+    "Reconstruccion SHAP dl_refinado",
+    "Explicabilidad",
+    comprobar_shap_neuronal
+)
+
 
 # Integracion de servicios
 
