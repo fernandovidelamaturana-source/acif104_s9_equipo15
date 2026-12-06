@@ -1,81 +1,95 @@
-# Cuidémonos_IA (SafeTogether_AI)
+# Cuidémonos_IA v2.0 (SafeTogether_AI)
 
-Sistema inteligente de clasificación de mecanismos de accidentes
-mineros históricos, como apoyo informativo a la planificación
-preventiva de trabajos en minería.
+Sistema académico de inteligencia artificial para apoyar
+la planificación preventiva de actividades mineras mediante
+la clasificación de mecanismos de accidentes reportados.
 
-## Información académica
+## Identificación académica
 
 - Universidad Andrés Bello (UNAB).
-- Asignatura: ACIF104 - Aprendizaje de Máquina (2315).
+- Asignatura: ACIF104 - Aprendizaje de Máquina.
+- Evaluación: Sumativa 2 - Semana 9.
 - Autor: Fernando Videla Maturana.
 - Equipo: 15.
-- Versión: 1.0 - Base experimental Sumativa 1.
-- Proyecto en desarrollo para la Sumativa 2.
+- Versión: 2.0.
+- Año: 2026.
 
 ## 1. Objetivo del proyecto
 
-Desarrollar y evaluar un prototipo de aprendizaje automático
-que permita clasificar mecanismos asociados a accidentes
-mineros históricos mediante variables operacionales disponibles
-conceptualmente antes de ejecutar una actividad.
+Desarrollar un prototipo de clasificación multiclase
+de mecanismos de accidentes mineros mediante Machine
+Learning, Deep Learning y técnicas de explicabilidad.
 
-El sistema constituye un apoyo informativo a la planificación
-preventiva y no reemplaza las evaluaciones de riesgos.
+El sistema permite explorar los mecanismos asociados
+a las características de una actividad planificada.
 
-## 2. Base de datos
+No estima la probabilidad absoluta de sufrir accidentes,
+no sustituye evaluaciones de seguridad y no ha sido
+validado operacionalmente en minería chilena.
 
-Fuente: Mine Safety and Health Administration (MSHA).
+## 2. Fuente de datos
 
-- Periodo: 2022-2025.
-- Registros: 15.061.
-- Variables originales: 41.
-- Categorías originales: 28.
-- Clases de modelado: 12.
-- Características codificadas: 146.
-
-Fuente oficial:
+Mine Safety and Health Administration (MSHA).
 
 https://catalog.data.gov/dataset/msha-accident-injuries-data-set
 
-La base original Accidents.txt se excluye del repositorio
-debido a su tamaño.
+Características del conjunto analizado:
 
-El archivo CSV curado requerido por el proyecto es:
+- Periodo: 2022-2025.
+- Minería metálica y no metálica.
+- 15.061 registros de accidentes.
+- 41 columnas originales.
+- 4 variables predictoras.
+- 146 características mediante One-Hot Encoding.
+- 12 clases de mecanismos de accidentes.
 
-MSHA_accidentes_mineria_metalica_no_metalica_2022_2025.csv
-
-Debe ubicarse en la carpeta Data Set.
-
-## 3. Variables del modelo
+### Variables predictoras
 
 | Variable | Descripción |
 |---|---|
 | ACTIVITY | Actividad minera |
 | SUBUNIT | Subunidad operacional |
-| MINING_EQUIP | Equipo minero |
-| TRIMESTRE | Trimestre del año |
-| CLASSIFICATION | Variable objetivo |
+| MINING_EQUIP | Equipo o maquinaria |
+| TRIMESTRE | Trimestre de planificación |
 
-## 4. Metodología
+Variable objetivo original: CLASSIFICATION.
 
-El proyecto utiliza la metodología CRISP-DM.
+Variable objetivo procesada: Y_MODELO.
 
-| Partición | Periodo | Registros |
+### Partición temporal
+
+| Conjunto | Periodo | Registros |
 |---|---|---:|
-| Entrenamiento | 2022-2023 | 7619 |
-| Validación | 2024 | 3828 |
-| Prueba final | 2025 | 3614 |
-| Total | 2022-2025 | 15061 |
+| TRAIN | 2022-2023 | 7619 |
+| VAL | 2024 | 3828 |
+| TEST | 2025 | 3614 |
 
-## 5. Modelos implementados
+El preprocesamiento se ajustó mediante TRAIN.
+
+TEST 2025 fue utilizado en la evaluación histórica
+de los modelos originales de la Sumativa 1.
+
+Los nuevos refinamientos utilizan exclusivamente
+TRAIN y VAL, sin consultar TEST para elegir modelos.
+
+## 3. Metodología
+
+El proyecto sigue el enfoque CRISP-DM:
+
+1. Comprensión del problema.
+2. Comprensión de los datos.
+3. Preparación de los datos.
+4. Modelado.
+5. Evaluación.
+6. Implementación del prototipo.
+
+## 4. Experimentación inicial
 
 ### Machine Learning
 
 - Regresión logística.
 - Random Forest.
-- SVM lineal.
-- DummyClassifier como referencia.
+- Support Vector Machine lineal.
 
 ### Deep Learning
 
@@ -85,36 +99,166 @@ El proyecto utiliza la metodología CRISP-DM.
 
 ### Estrategias de balanceo
 
+- Sin balanceo, como referencia.
 - Ponderación de clases.
-- Sobremuestreo aleatorio.
-- Submuestreo moderado.
-- Configuración de referencia sin balanceo.
+- Sobremuestreo.
+- Submuestreo.
 
-## 6. Resultados de la versión inicial
+La métrica principal de selección es F1 macro,
+debido al desbalance de las categorías.
 
-| Modelo | F1 macro VAL | F1 macro TEST | Accuracy TEST | AUC TEST |
+## 5. Refinamiento de modelos - Sumativa 2
+
+Se ejecutaron 64 nuevos experimentos:
+
+- 56 configuraciones de Machine Learning.
+- 8 configuraciones de Deep Learning.
+
+### Machine Learning
+
+Modelo seleccionado:
+
+- Regresión logística.
+- Penalización L1.
+- Regularización C = 2.
+- Optimizador SAGA.
+- Sin ponderación de clases.
+- 713 iteraciones.
+- Convergencia alcanzada.
+- 549 coeficientes activos de un total de 1752.
+- Reducción de coeficientes activos: 68,66 %.
+
+De los 56 experimentos, 43 convergieron y 13
+no alcanzaron la convergencia establecida.
+
+### Deep Learning
+
+Modelo seleccionado: DL02.
+
+Arquitectura:
+
+146 entradas -> 32 neuronas ReLU -> 12 salidas.
+
+Configuración:
+
+- Adam.
+- Learning rate: 0,001.
+- Batch size: 128.
+- Semilla: 42.
+- Sin dropout.
+- Sin ponderación de clases.
+- Cross-entropy loss.
+- Early stopping.
+- Época seleccionada: 49.
+- Épocas ejecutadas: 59.
+- Parámetros: 5100.
+- Reducción de parámetros: 49,94 %.
+
+## 6. Resultados experimentales
+
+### Validación temporal 2024
+
+| Modelo | Accuracy | Precision macro | Recall macro | F1 macro |
 |---|---:|---:|---:|---:|
-| Regresión logística | 0.59658 | 0.58088 | 0.75816 | 0.91334 |
-| MLP simple | 0.59534 | 0.57393 | 0.75678 | 0.91426 |
+| ML original L2 | 0.768025 | 0.656593 | 0.581665 | 0.596577 |
+| ML refinado L1 | 0.768286 | 0.639830 | 0.584818 | 0.597186 |
+| MLP original | 0.764370 | 0.637540 | 0.587290 | 0.595340 |
+| MLP refinada | 0.765674 | 0.648048 | 0.585507 | 0.597920 |
 
-La regresión logística sin balanceo fue seleccionada
-por su desempeño en F1 macro sobre la validación 2024.
+### Evaluación histórica TEST 2025
 
-## 7. Estructura del proyecto
+| Modelo original | Accuracy | F1 macro | AUC macro OVR |
+|---|---:|---:|---:|
+| Regresión logística | 0.758163 | 0.580877 | 0.913336 |
+| MLP simple | 0.756779 | 0.573932 | 0.914256 |
 
-- Data Set/: conjunto de datos filtrado.
-- Diccionario/: descripción de las variables MSHA.
-- Entregable/: scripts principales del proyecto.
-- Entregable/figuras/: gráficos exploratorios.
-- Entregable/tablas/: resultados descriptivos.
-- Entregable/salidas/: artefactos y resultados experimentales.
-- Validador/: herramientas de validación de datos.
-- requirements.txt: dependencias de Python.
-- ejecutar_01_a_06.sh: ejecución secuencial de experimentos.
+Los resultados TEST pertenecen exclusivamente
+a los modelos originales de la Sumativa 1.
 
-## 8. Instalación
+Los modelos refinados no cuentan todavía con
+una nueva evaluación independiente.
 
-Entorno de referencia: Python 3.12.7.
+### Interpretación
+
+El refinamiento logró reducir la complejidad
+de ambos modelos, con mejoras marginales del
+F1 macro en validación.
+
+No se ha demostrado superioridad estadística.
+
+La regresión logística original se conserva como
+modelo predeterminado del prototipo.
+
+## 7. Arquitectura del software
+
+El sistema utiliza una arquitectura modular local.
+
+Frontend Streamlit:
+
+- Planificación individual.
+- Planificación masiva CSV.
+- Comparación de modelos.
+- Rendimiento experimental.
+- Monitoreo del sistema.
+
+Backend Python:
+
+- Validación de entradas.
+- Preprocesamiento.
+- Inferencia ML y DL.
+- Clasificación Top-3.
+- Explicabilidad SHAP lineal.
+- Consulta de métricas.
+- Registro de operaciones y latencia.
+
+La comunicación se realiza mediante funciones
+Python. No se implementa una API REST.
+
+## 8. Estructura del repositorio
+
+```text
+acif104_s9_equipo15/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── ejecutar_01_a_06.sh
+├── ejecutar_v2.sh
+├── Diccionario/
+└── Entregable/
+    ├── 01_eda_msha.py
+    ├── 02_preprocesamiento_msha.py
+    ├── 03_entrenamiento_ml.py
+    ├── 04_entrenamiento_dl.py
+    ├── 05_evaluacion_final.py
+    ├── 06_explicabilidad_shap.py
+    ├── 07_aplicacion_cuidemonos.py
+    ├── 08_refinamiento_ml.py
+    ├── 09_refinamiento_dl.py
+    ├── 10_pruebas_integracion.py
+    ├── backend/
+    │   └── motor.py
+    ├── frontend/
+    │   └── app.py
+    ├── documentacion/
+    │   ├── ARQUITECTURA.md
+    │   └── PRUEBAS.md
+    ├── figuras/
+    ├── tablas/
+    └── salidas/
+```
+
+La carpeta monitoreo se crea durante la ejecución.
+Los registros locales no se publican.
+
+## 9. Instalación
+
+Entorno original comprobado:
+
+- macOS ARM64.
+- Python 3.12.7.
+- Scikit-learn 1.5.1.
+- PyTorch 2.15.0.
+- Streamlit 1.37.1.
 
 Clonar el repositorio:
 
@@ -131,94 +275,178 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Las dependencias corresponden al entorno local reportado
-y están pendientes de validación en un entorno limpio.
+Las versiones de requirements.txt corresponden
+al entorno utilizado en el desarrollo original.
+Su instalación en otros entornos puede requerir
+verificación de disponibilidad y compatibilidad.
 
-## 9. Ejecución experimental
+## 10. Ejecutar la aplicación
 
 Desde la raíz del repositorio:
+
+```bash
+bash ejecutar_v2.sh app
+```
+
+Abrir:
+
+http://localhost:8502
+
+La aplicación utiliza los artefactos entrenados
+incluidos en el repositorio.
+
+No requiere reentrenar los modelos ni disponer
+del CSV original para efectuar inferencias.
+
+El script establece límites de hilos numéricos
+para mitigar un fallo nativo detectado durante
+las pruebas en macOS ARM64.
+
+## 11. Ejecutar pruebas automáticas
+
+```bash
+bash ejecutar_v2.sh test
+```
+
+Resultados verificados en el entorno original:
+
+- 24 pruebas aprobadas.
+- 0 pruebas fallidas en la ejecución controlada.
+- 15 escenarios de rendimiento.
+- 10 repeticiones por escenario.
+- 150 solicitudes de benchmark.
+- Capacidad máxima probada: 5000 registros.
+
+Latencias medianas de referencia:
+
+| Registros | ML original | ML refinado | DL refinado |
+|---:|---:|---:|---:|
+| 1 | 1.637 ms | 1.601 ms | 1.640 ms |
+| 100 | 1.814 ms | 1.718 ms | 1.724 ms |
+| 1000 | 2.850 ms | 2.811 ms | 2.842 ms |
+| 5000 | 7.200 ms | 6.959 ms | 7.905 ms |
+
+Las pruebas comprueban funcionalidad técnica,
+no exactitud predictiva sobre datos nuevos.
+
+El benchmark excluye navegador, carga inicial
+de modelos y escritura de la bitácora.
+
+## 12. Reproducir los refinamientos
+
+```bash
+bash ejecutar_v2.sh ml
+bash ejecutar_v2.sh dl
+```
+
+Los refinamientos utilizan las matrices procesadas
+TRAIN y VAL incluidas en el repositorio.
+
+Estos comandos regeneran las evidencias del
+refinamiento y los modelos correspondientes.
+
+## 13. Reproducción experimental completa
+
+El CSV curado original no se publica por precaución
+respecto a su redistribución.
+
+Nombre requerido:
+
+MSHA_accidentes_mineria_metalica_no_metalica_2022_2025.csv
+
+Ubicación local:
+
+Data Set/
+
+La reconstrucción completa requiere el mismo CSV
+curado y los scripts de las etapas 01 a 06.
 
 ```bash
 bash ejecutar_01_a_06.sh
 ```
 
-Esta ejecución puede regenerar y sobrescribir artefactos
-experimentales existentes.
+Este procedimiento puede sobrescribir resultados
+experimentales existentes. Se recomienda ejecutarlo
+en una copia independiente.
 
-El conjunto TEST 2025 no debe utilizarse para seleccionar
-nuevos hiperparámetros o configuraciones.
+TEST 2025 solo debe utilizarse para reproducir
+la evaluación histórica previamente cerrada.
 
-## 10. Ejecución de la aplicación
+## 14. Explicabilidad y monitoreo
 
-```bash
-cd Entregable
-python -m streamlit run 07_aplicacion_cuidemonos.py
-```
+SHAP lineal permite explicar las contribuciones
+de las características al logit de la clase
+seleccionada en los modelos de regresión logística.
 
-Acceso local:
+La referencia corresponde a TRAIN 2022-2023.
 
-http://localhost:8501
+Las contribuciones no representan causalidad.
 
-## 11. Pruebas de validación
+La bitácora local registra:
 
-Desde la carpeta Entregable:
+- Fecha UTC.
+- Modelo utilizado.
+- Cantidad de registros.
+- Estado de procesamiento.
+- Latencia.
 
-```bash
-python 07_aplicacion_cuidemonos.py --self-test
-```
+No almacena las actividades ingresadas.
 
-## 12. Explicabilidad
+## 15. Seguridad y limitaciones
 
-Se utiliza SHAP para analizar las contribuciones globales
-e individuales de las variables del modelo.
+- Aplicación académica local.
+- Ejecución restringida a localhost.
+- Validación de entradas y categorías.
+- Límite de 5000 registros por solicitud.
+- Límite de archivo CSV de 5 MiB.
+- Carga de artefactos propios y confiables.
+- Sin autenticación multiusuario.
+- Sin evaluación de usuarios concurrentes.
+- Sin validación operacional en minería chilena.
+- Sin estimación de riesgo absoluto.
+- Sin reentrenamiento automático.
+- Sin nueva evaluación independiente del refinamiento.
 
-Las contribuciones no representan relaciones causales
-ni probabilidades absolutas de accidentes.
+No utilizar el prototipo como sustituto de una
+evaluación profesional de riesgos.
 
-## 13. Limitaciones y uso responsable
+## 16. Documentación adicional
 
-- La base contiene accidentes históricos reportados.
-- No incluye todas las actividades sin accidentes.
-- No permite calcular riesgos absolutos de accidentabilidad.
-- El modelo no ha sido validado en operaciones mineras chilenas.
-- Existen datos faltantes y clases minoritarias.
-- No predice gravedad, días perdidos ni costos.
-- Las pruebas funcionales integrales permanecen pendientes.
-- No sustituye procedimientos ni evaluaciones de seguridad.
+- [Arquitectura del sistema](Entregable/documentacion/ARQUITECTURA.md)
+- [Pruebas de integración](Entregable/documentacion/PRUEBAS.md)
+- [Diccionario de datos](Diccionario/)
+- [Resultados experimentales](Entregable/salidas/)
 
-## 14. Control de versiones
+## 17. Control de versiones
 
-### Version 1.0 - Sumativa 1
+### v1.0 - Sumativa 1
 
-- Análisis exploratorio.
+- EDA.
 - Preprocesamiento.
-- Comparación de tres modelos ML y tres arquitecturas DL.
+- Entrenamiento ML y DL.
 - Estrategias de balanceo.
-- Evaluación final.
+- Evaluación TEST 2025.
 - Explicabilidad SHAP.
-- Prototipo Streamlit.
+- Prototipo inicial.
 
-### Version 2.0 - Sumativa 2 (en desarrollo)
+### v2.0 - Sumativa 2
 
-- Refinamiento del modelo seleccionado.
-- Mejoramiento del frontend y backend.
-- Validación funcional.
-- Monitoreo y trazabilidad.
-- Actualización de documentación y resultados.
+- 64 experimentos de refinamiento.
+- Modelos de menor complejidad.
+- Separación frontend y backend.
+- Integración de tres modelos.
+- Procesamiento individual y masivo.
+- Comparación de predicciones.
+- Explicabilidad local.
+- Monitoreo persistente.
+- 24 pruebas automáticas.
+- Benchmark computacional.
+- Documentación técnica y scripts de ejecución.
 
 ## Autor
 
-Fernando Videla Maturana
-Universidad Andrés Bello
-ACIF104 - Equipo 15 - 2026
+Fernando Videla Maturana.
 
-## Nota sobre disponibilidad de datos
+Universidad Andrés Bello.
 
-Por precaucion, el CSV curado y los registros individuales
-de entrenamiento, validacion y prueba no se publican inicialmente.
-Se conservan localmente y su incorporacion queda sujeta a
-la revision de las condiciones de redistribucion de MSHA.
-
-El repositorio incluye codigo, modelos y resultados experimentales
-seleccionados. La reproduccion completa requiere el CSV curado
-descrito en la seccion 2.
+ACIF104 - Equipo 15 - 2026.

@@ -1,0 +1,25 @@
+{
+  "fecha_utc": "2026-12-06T00:02:04.396059+00:00",
+  "proyecto": "Cuidemonos IA v2.0",
+  "total_pruebas": 24,
+  "aprobadas": 24,
+  "fallidas": 0,
+  "porcentaje_aprobacion": 100.0,
+  "modelos_integrados": [
+    "ml_original",
+    "ml_refinado",
+    "dl_refinado"
+  ],
+  "escenarios_benchmark": 15,
+  "repeticiones_por_escenario": 10,
+  "maximo_registros": 5000,
+  "test_2025_utilizado": false,
+  "entorno": {
+    "sistema": "Darwin",
+    "arquitectura": "arm64",
+    "procesador": "arm",
+    "python": "3.12.7",
+    "sklearn": "1.5.1",
+    "torch": "2.15.0"
+  }
+}

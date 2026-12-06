@@ -57,3 +57,8 @@ env/
 
 # Notebook pendiente de revision de salidas
 *.ipynb
+
+# Registros operacionales privados
+/Entregable/monitoreo/*.csv
+/Entregable/monitoreo/*.jsonl
+/Entregable/monitoreo/*.db
