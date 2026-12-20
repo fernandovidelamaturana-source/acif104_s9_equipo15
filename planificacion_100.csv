@@ -1,0 +1,101 @@
+﻿ACTIVITY,SUBUNIT,MINING_EQUIP,TRIMESTRE
+Conveyor belt,DREDGE,"Screen, Vibrator, Shaker, Rock screener, Scalper",T3
+Hand tools (not powered),OFFICE WORKERS AT MINE SITE,"Classifier, Screw classifer, Spirial classifier, Cyclone classifier",T1
+"Timbering, Build cribs",INDEPENDENT SHOPS OR YARDS,Ore haulage trucks -  on highway trucks,T4
+"Blow gun, Airlance",DREDGE,"Bulldozer, Dozer, Crawler tractor, Push cat",T2
+Grinding,DREDGE,"Mucking machine, Overshot loader, Cryderman",T2
+"Timbering, Build cribs",SURFACE AT UNDERGROUND,"Dimension stone machinery, Gangwire saw, Guillotine, Hydrosplit",T4
+"Walking, Running",OTHER MINING,"Tractor, Supply car",T1
+"Drill face, Rib, Side, Down",SURFACE AT UNDERGROUND,"Grizzlies for coarse screening, Scalping or skimming of bulk material",T3
+Double jack,OFFICE WORKERS AT MINE SITE,"Shovel, Power shovel, Backhoe, Trackhoe, Dragline - Big Muskie",T3
+Continuous miner,INDEPENDENT SHOPS OR YARDS,Hand tools (powered),T1
+Locomotive,"STRIP, QUARY, OPEN PIT",Ore haulage trucks - off highway trucks,T3
+Bulldozer,UNDERGROUND,"Mine car, Ore or coal car, Boxcar, Hopper car",T1
+Mill equipment,INDEPENDENT SHOPS OR YARDS,"Mucking machine, Overshot loader, Cryderman",T3
+Machine maintenance,OFFICE WORKERS AT MINE SITE,"Rock or roof bolting machine, Pinning machine, Truss bolter",T1
+Bulldozer,OFFICE WORKERS AT MINE SITE,"Shuttle car, Buggy, Ram car, Young buggy, Teletram car",T3
+Climb in piled material,OFFICE WORKERS AT MINE SITE,"Welding machine, Torch, Cutting torch, Arc welder, Air arc",T1
+Mill equipment,OTHER MINING,"Machine, NEC - Wheelbarrow, Well drilling Rig, Post hole auger",T3
+"Drill face, Rib, Side, Down","STRIP, QUARY, OPEN PIT","Gunite machine, Shotcrete",T2
+Handling explosives,INDEPENDENT SHOPS OR YARDS,Ore haulage trucks - off highway trucks,T2
+"Surface equipment, NEC",OFFICE WORKERS AT MINE SITE,"Conveyor, Belt feeder, Stage loader, Hopper shaker, Belt structure",T4
+Mill equipment,OTHER MINING,"Pneumatic blasting agent loader, Driller loader, Prill loader",T2
+Idle,DREDGE,"Dimension stone machinery, Gangwire saw, Guillotine, Hydrosplit",T1
+Horseplay,SURFACE AT UNDERGROUND,Fan,T1
+Getting on or off equipment,"STRIP, QUARY, OPEN PIT","Cutting machine, Chain cutter",T4
+Move power cable,UNDERGROUND,"Continuous miner, Tunnel borer, Road header",T3
+"Crusher, Breaker",OFFICE WORKERS AT MINE SITE,"Screen, Vibrator, Shaker, Rock screener, Scalper",T3
+Ventilation maintenance,SURFACE AT UNDERGROUND,Ore haulage trucks -  on highway trucks,T4
+Machine maintenance,OFFICE WORKERS AT MINE SITE,"Classifier, Screw classifer, Spirial classifier, Cyclone classifier",T4
+"Climb in raise, Shaft, Manway",DREDGE,"Welding machine, Torch, Cutting torch, Arc welder, Air arc",T1
+Double jack,MILL OPERATION/PREPARATION PLANT,"Track equipment, Re-railer, 335 track shifter, Track jack",T4
+Welding or cutting,INDEPENDENT SHOPS OR YARDS,Hand tools (powered),T4
+Welding or cutting,UNDERGROUND,"Milling machinery, Block press, Ballast machine",T3
+Travel,DREDGE,"Road grader, Motor grader, Motor patrol, Grader, Road scraper",T1
+"Surface equipment, NEC",OTHER MINING,"Shuttle car, Buggy, Ram car, Young buggy, Teletram car",T3
+Conveyor belt,OTHER MINING,"Load-haul-dump, Scoop tram, Transloader, Unitrac, S&S Battery",T2
+"Rerail equipment, Sprag",DREDGE,"Scraper loader, Tractor scraper, Pan scraper, Elevating scraper",T3
+"Shuttle car, Ram car, Buggy",MILL OPERATION/PREPARATION PLANT,"Mill, Grinding (Rod, Ball, Autogenous, Pug, Hammer)",T1
+Haulage or Dump truck,OFFICE WORKERS AT MINE SITE,"Continuous miner, Tunnel borer, Road header",T3
+"Drill face, Rib, Side, Down",DREDGE,Ore haulage trucks - off highway trucks,T3
+"Roof bolter, NEC",DREDGE,Chute,T3
+Hoist,OFFICE WORKERS AT MINE SITE,"Blow pipe, Blow gun, Air lance",T2
+Unknown,INDEPENDENT SHOPS OR YARDS,"Bulldozer, Dozer, Crawler tractor, Push cat",T4
+"Change house, Bathing",MILL OPERATION/PREPARATION PLANT,"Classifier, Screw classifer, Spirial classifier, Cyclone classifier",T4
+Travel,MILL OPERATION/PREPARATION PLANT,"Elevator, Skip, Cage, Buckets, Mancage, Slope car",T4
+Getting on or off equipment,OFFICE WORKERS AT MINE SITE,"Rock or roof bolting machine, Pinning machine, Truss bolter",T3
+Mucking machine,"STRIP, QUARY, OPEN PIT","Locomotive, (motor) - rail-mounted (Battery, Steam, Electric, Air)",T4
+Couple or uncouple mine car,OFFICE WORKERS AT MINE SITE,"Dimension stone machinery, Gangwire saw, Guillotine, Hydrosplit",T1
+Lay or repair railroad track,DREDGE,Ore haulage trucks -  on highway trucks,T2
+"Walking, Running",OFFICE WORKERS AT MINE SITE,Air compressor,T1
+"Cement work, Gunite crew",OFFICE WORKERS AT MINE SITE,"Boats, Barges, Other water transportation",T1
+Inspect equipment or mine,INDEPENDENT SHOPS OR YARDS,"Mill, Grinding (Rod, Ball, Autogenous, Pug, Hammer)",T2
+Handling supplies or material,UNDERGROUND,"Cutting machine, Chain cutter",T2
+"Utility truck, Water trucks",UNDERGROUND,Dredge,T4
+NO_INFORMADO,OFFICE WORKERS AT MINE SITE,"Carriage-mounted drills, Rail, Rubber-tired, Jumbo, Air-track drill",T1
+"Other, NEC","STRIP, QUARY, OPEN PIT","Load-haul-dump, Scoop tram, Transloader, Unitrac, S&S Battery",T4
+Ride equipment,DREDGE,"Road grader, Motor grader, Motor patrol, Grader, Road scraper",T1
+"Cement work, Gunite crew",SURFACE AT UNDERGROUND,"Scraper loader, Tractor scraper, Pan scraper, Elevating scraper",T3
+Continuous miner,OFFICE WORKERS AT MINE SITE,"Crusher, Breaker, Mills (ball and rod), Feeder breaker",T2
+"Surface equipment, NEC",UNDERGROUND,"Classifier, Screw classifer, Spirial classifier, Cyclone classifier",T4
+Environmental tests or checks,OTHER MINING,"Machine, NEC - Wheelbarrow, Well drilling Rig, Post hole auger",T2
+"Chute, Pull or free",UNDERGROUND,"Tractor, Supply car",T1
+"Caging, Operate elevator",DREDGE,"Bulldozer, Dozer, Crawler tractor, Push cat",T2
+Electrical maintenance,SURFACE AT UNDERGROUND,"Mancar, Mantrip, Personnel carrier, Porta bus, Jeep, Jitney, ATV",T4
+Getting on or off equipment,SURFACE AT UNDERGROUND,"Blow pipe, Blow gun, Air lance",T2
+Mill equipment,DREDGE,Hand tools (powered),T3
+"Rerail equipment, Sprag",OTHER MINING,"Load-haul-dump, Scoop tram, Transloader, Unitrac, S&S Battery",T4
+Double jack,OFFICE WORKERS AT MINE SITE,Flotation and filters,T2
+"Cement work, Gunite crew",DREDGE,"Screen, Vibrator, Shaker, Rock screener, Scalper",T3
+"Cement work, Gunite crew",DREDGE,Ore haulage trucks -  on highway trucks,T4
+"Shuttle car, Ram car, Buggy",MILL OPERATION/PREPARATION PLANT,"Blow pipe, Blow gun, Air lance",T1
+Environmental tests or checks,INDEPENDENT SHOPS OR YARDS,Ore haulage trucks - off highway trucks,T1
+"Hand load, Hand shoveling",SURFACE AT UNDERGROUND,Chute,T2
+Ventilation maintenance,DREDGE,"Packaging machine, Bagger, Sewing machine, Palletizer",T1
+Observe operations,"STRIP, QUARY, OPEN PIT","Elevator, Skip, Cage, Buckets, Mancage, Slope car",T2
+Horseplay,OFFICE WORKERS AT MINE SITE,"Elevator, Skip, Cage, Buckets, Mancage, Slope car",T4
+"Crawling, Kneeling",OTHER MINING,"Machine, NEC - Wheelbarrow, Well drilling Rig, Post hole auger",T3
+"Chute, Pull or free",DREDGE,"Machine, NEC - Wheelbarrow, Well drilling Rig, Post hole auger",T1
+"Chute, Pull or free",OFFICE WORKERS AT MINE SITE,"Mill, Grinding (Rod, Ball, Autogenous, Pug, Hammer)",T3
+"Crawling, Kneeling","STRIP, QUARY, OPEN PIT","Boats, Barges, Other water transportation",T2
+Mantrip,OTHER MINING,"Conveyor, Belt feeder, Stage loader, Hopper shaker, Belt structure",T4
+"Timbering, Build cribs",OTHER MINING,"Packaging machine, Bagger, Sewing machine, Palletizer",T1
+Travel,OTHER MINING,"Raw coal storage, Tipple, Dump bins",T1
+"Crusher, Breaker",OTHER MINING,Chute,T1
+Travel,MILL OPERATION/PREPARATION PLANT,Fan,T3
+Working with chemicals,OFFICE WORKERS AT MINE SITE,"Rock or roof bolting machine, Pinning machine, Truss bolter",T3
+Front-end loader,OTHER MINING,"Mill, Grinding (Rod, Ball, Autogenous, Pug, Hammer)",T4
+Hand tools (powered),DREDGE,"Bulldozer, Dozer, Crawler tractor, Push cat",T4
+Handling supplies or material,DREDGE,Air compressor,T3
+"Crawling, Kneeling",OTHER MINING,"Conveyor, Belt feeder, Stage loader, Hopper shaker, Belt structure",T4
+Travel,SURFACE AT UNDERGROUND,"Mucking machine, Overshot loader, Cryderman",T1
+Conveyor belt,INDEPENDENT SHOPS OR YARDS,"Rock drill, Jackleg, Airleg, Drifter, Stoper, Buzzy, Jackhammer",T2
+"Timbering, Build cribs",DREDGE,"Tugger, Air winch, Air hoist, Air jack, Electric winch",T3
+Ventilation maintenance,MILL OPERATION/PREPARATION PLANT,"Load-haul-dump, Scoop tram, Transloader, Unitrac, S&S Battery",T2
+Bulldozer,OTHER MINING,Hand tools (not powered),T1
+Locomotive,OFFICE WORKERS AT MINE SITE,"Road grader, Motor grader, Motor patrol, Grader, Road scraper",T2
+Continuous miner,"STRIP, QUARY, OPEN PIT","Shuttle car, Buggy, Ram car, Young buggy, Teletram car",T4
+Double jack,OFFICE WORKERS AT MINE SITE,"Welding machine, Torch, Cutting torch, Arc welder, Air arc",T2
+"Enter/work in bins, Silos",SURFACE AT UNDERGROUND,"Auger machine, Highwall miner, Auger highwall drill, Auger drill",T2
+Inspect equipment or mine,SURFACE AT UNDERGROUND,"Tractor, Supply car",T2
+Handling explosives,MILL OPERATION/PREPARATION PLANT,"Track equipment, Re-railer, 335 track shifter, Track jack",T1
