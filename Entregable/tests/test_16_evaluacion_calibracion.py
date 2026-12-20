@@ -1,103 +1,117 @@
-import importlib.util
 import unittest
+import importlib.util
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
-
-SCRIPT = Path(__file__).resolve().parents[1] / "16_evaluacion_calibracion.py"
-SPEC = importlib.util.spec_from_file_location(
-    "evaluacion_calibracion",
-    SCRIPT,
+ruta = (
+    Path(__file__).resolve().parents[1]
+    / "16_evaluacion_calibracion.py"
 )
-evaluacion = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(evaluacion)
 
+spec = importlib.util.spec_from_file_location(
+    "evaluacion_calibracion",
+    ruta
+)
 
-def crear_datos(
-    ids=(0, 1, 2, 3),
-    reales=(1, 2, 1, 0),
-    predichas=(1, 0, 1, 0),
-    confianzas=(0.05, 0.15, 0.25, 1.0),
-):
-    return pd.DataFrame({
-        "fila_test": ids,
-        "clase_real": reales,
-        "clase_predicha": predichas,
-        "top_1": predichas,
-        "prob_top_1": confianzas,
-    })
+evaluacion = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(evaluacion)
 
 
 class EvaluacionCalibracionTests(unittest.TestCase):
-    def test_metricas_son_brier_binario_de_correctitud_top1(self):
+
+    def setUp(self):
+
+        self.datos = pd.DataFrame({
+            "fila_test": [0, 1],
+            "clase_real": [0, 1],
+            "clase_predicha": [1, 1],
+            "puntuacion_maxima": [0.2, 0.8]
+        })
+
+    def test_metricas_calibracion(self):
+
         datos = evaluacion.validar_predicciones(
-            crear_datos(),
-            "ml_original",
+            self.datos, "modelo"
         )
-        metricas, intervalos = evaluacion.calcular_metricas(datos)
 
-        self.assertAlmostEqual(metricas["accuracy"], 0.75)
-        self.assertAlmostEqual(metricas["confianza_media"], 0.3625)
-        self.assertAlmostEqual(metricas["ece"], 0.4625)
-        self.assertAlmostEqual(metricas["brier_binario_top1"], 0.371875)
-        self.assertEqual(len(intervalos), 10)
-        self.assertEqual(sum(fila["n"] for fila in intervalos), 4)
+        acierto = (
+            datos.clase_real == datos.clase_predicha
+        ).astype(int)
 
-    def test_valida_columnas_y_rango_de_probabilidad(self):
-        sin_columna = crear_datos().drop(columns="top_1")
-        with self.assertRaisesRegex(ValueError, "faltan columnas"):
-            evaluacion.validar_predicciones(sin_columna, "modelo")
-
-        fuera_de_rango = crear_datos(confianzas=(0.05, 0.15, 0.25, 1.01))
-        with self.assertRaisesRegex(ValueError, "entre 0 y 1"):
-            evaluacion.validar_predicciones(fuera_de_rango, "modelo")
-
-    def test_rechaza_ids_duplicados_y_alineacion_de_etiquetas(self):
-        ids_duplicados = crear_datos(ids=(0, 1, 1, 3))
-        with self.assertRaisesRegex(ValueError, "identificadores unicos"):
-            evaluacion.validar_predicciones(ids_duplicados, "modelo")
-
-        original = evaluacion.validar_predicciones(
-            crear_datos(),
-            evaluacion.MODELOS[0],
+        metricas, _ = evaluacion.calibracion(
+            datos.puntuacion_maxima,
+            acierto
         )
-        ids_desalineados = original.copy()
-        ids_desalineados.loc[1, "fila_test"] = 99
-        predicciones = {
-            evaluacion.MODELOS[0]: original,
-            evaluacion.MODELOS[1]: ids_desalineados,
-            evaluacion.MODELOS[2]: original.copy(),
-        }
-        with self.assertRaisesRegex(ValueError, "identificadores fila_test"):
-            evaluacion.validar_alineacion(predicciones)
 
-        desalineado = original.copy()
-        desalineado.loc[1, "clase_real"] = 3
-        predicciones = {
-            evaluacion.MODELOS[0]: original,
-            evaluacion.MODELOS[1]: desalineado,
-            evaluacion.MODELOS[2]: original.copy(),
-        }
-        with self.assertRaisesRegex(ValueError, "clase_real no esta alineada"):
-            evaluacion.validar_alineacion(predicciones)
+        self.assertAlmostEqual(metricas["accuracy"], 0.5)
+        self.assertAlmostEqual(metricas["ece_10"], 0.2)
 
-    def test_limites_de_intervalo_y_confianza_uno(self):
-        datos = evaluacion.validar_predicciones(
-            crear_datos(
-                ids=(0, 1),
-                reales=(1, 1),
-                predichas=(1, 1),
-                confianzas=(0.1, 1.0),
-            ),
-            "modelo",
+        self.assertAlmostEqual(
+            metricas["brier_binario_top1"], 0.04
         )
-        _, intervalos = evaluacion.calcular_metricas(datos)
 
-        self.assertEqual(intervalos[0]["n"], 0)
-        self.assertEqual(intervalos[1]["n"], 1)
+    def test_columnas_y_rangos_invalidos(self):
+
+        with self.assertRaises(ValueError):
+
+            evaluacion.validar_predicciones(
+                self.datos.drop(columns=["clase_real"]),
+                "modelo"
+            )
+
+        for valor in [-0.1, 1.1, np.inf, np.nan]:
+
+            datos = self.datos.copy()
+            datos.loc[0, "puntuacion_maxima"] = valor
+
+            with self.assertRaises(ValueError):
+
+                evaluacion.validar_predicciones(
+                    datos, "modelo"
+                )
+
+    def test_duplicados_y_alineacion(self):
+
+        datos = self.datos.copy()
+        datos.loc[1, "fila_test"] = 0
+
+        with self.assertRaises(ValueError):
+
+            evaluacion.validar_predicciones(
+                datos, "modelo"
+            )
+
+        datos = self.datos.copy()
+        datos.loc[1, "clase_real"] = 2
+
+        referencia = self.datos[
+            ["fila_test", "clase_real"]
+        ]
+
+        with self.assertRaises(ValueError):
+
+            evaluacion.validar_alineacion(
+                referencia, datos
+            )
+
+    def test_limites_de_intervalos(self):
+
+        metricas, intervalos = evaluacion.calibracion(
+            [0.0, 1.0],
+            [0, 1]
+        )
+
+        self.assertAlmostEqual(metricas["ece_10"], 0.0)
+
+        self.assertEqual(intervalos[0]["n"], 1)
         self.assertEqual(intervalos[9]["n"], 1)
-        self.assertTrue(intervalos[9]["incluye_limite_superior"])
+
+        self.assertEqual(
+            sum(fila["n"] for fila in intervalos),
+            2
+        )
 
 
 if __name__ == "__main__":

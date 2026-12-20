@@ -56,6 +56,67 @@ def calibracion(confianza, acierto):
     }, filas
 
 
+
+def validar_predicciones(df, modelo):
+
+    columnas = [
+        "fila_test",
+        "clase_real",
+        "clase_predicha",
+        "puntuacion_maxima"
+    ]
+
+    if not set(columnas).issubset(df.columns):
+        raise ValueError(f"Columnas faltantes: {modelo}")
+
+    datos = df.copy()
+
+    if datos[columnas].isna().any().any():
+        raise ValueError(f"Valores faltantes: {modelo}")
+
+    for columna in columnas:
+        datos[columna] = pd.to_numeric(
+            datos[columna],
+            errors="raise"
+        )
+
+    if not np.isfinite(datos[columnas].to_numpy()).all():
+        raise ValueError(f"Valores no finitos: {modelo}")
+
+    if datos.fila_test.duplicated().any():
+        raise ValueError(f"Identificadores duplicados: {modelo}")
+
+    if (
+        (datos.puntuacion_maxima < 0)
+        | (datos.puntuacion_maxima > 1)
+    ).any():
+        raise ValueError(f"Probabilidad fuera de rango: {modelo}")
+
+    for columna in ["clase_real", "clase_predicha"]:
+        if not datos[columna].isin(range(12)).all():
+            raise ValueError(f"Clase invalida: {modelo}")
+
+    if (
+        (datos.fila_test < 0)
+        | (datos.fila_test % 1 != 0)
+    ).any():
+        raise ValueError(f"Identificadores invalidos: {modelo}")
+
+    return datos.sort_values(
+        "fila_test"
+    ).reset_index(drop=True)
+
+
+def validar_alineacion(referencia, datos):
+
+    identidad = datos[["fila_test", "clase_real"]]
+
+    if not identidad.equals(referencia):
+        raise ValueError(
+            "Las filas y etiquetas reales no coinciden"
+        )
+
+
 def main():
 
     # Verificaciones con resultados conocidos
@@ -88,34 +149,14 @@ def main():
             SRC / modelo / "predicciones.csv"
         )
 
-        cols = [
-            "fila_test",
-            "clase_real",
-            "clase_predicha",
-            "puntuacion_maxima"
-        ]
-
-        if (
-            not set(cols).issubset(df.columns)
-            or df[cols].isna().any().any()
-            or df.fila_test.duplicated().any()
-        ):
-            raise ValueError(
-                f"Datos incompletos o duplicados: {modelo}"
-            )
-
-        df = df.sort_values(
-            "fila_test"
-        ).reset_index(drop=True)
+        df = validar_predicciones(df, modelo)
 
         identidad = df[["fila_test", "clase_real"]]
 
         if referencia is None:
             referencia = identidad
-        elif not identidad.equals(referencia):
-            raise ValueError(
-                "Las filas y etiquetas reales no coinciden"
-            )
+        else:
+            validar_alineacion(referencia, df)
 
         acierto = (
             df.clase_real == df.clase_predicha
