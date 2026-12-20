@@ -28,7 +28,7 @@ from backend.motor import (
 )
 
 st.set_page_config(
-    page_title="Cuidémonos IA 2.1",
+    page_title="Cuidémonos IA 3.0",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -62,7 +62,7 @@ st.markdown("""
 
 st.markdown("""
 <div class="hero">
-<h1>🛡️ Cuidémonos_IA 2.1</h1>
+<h1>🛡️ Cuidémonos_IA 3.0</h1>
 <p>Sistema inteligente de apoyo a la planificación
 preventiva de actividades mineras</p>
 <p>Machine Learning · Deep Learning · Explicabilidad</p>
@@ -92,7 +92,7 @@ LABELS = {
 }
 
 st.sidebar.title("Cuidémonos IA")
-st.sidebar.caption("Versión académica 2.1")
+st.sidebar.caption("Versión académica 3.0")
 
 modulo = st.sidebar.radio(
     "Módulos del sistema",
@@ -736,6 +736,138 @@ elif modulo == "Rendimiento experimental":
                 use_column_width=True
             )
 
+
+        st.divider()
+        st.subheader("Calibración de los modelos")
+
+        st.caption(
+            "Evaluación descriptiva retrospectiva de TEST 2025. "
+            "No corresponde a una recalibración de modelos."
+        )
+
+        carpeta_cal = BASE / "salidas/16_evaluacion_calibracion"
+
+        if (carpeta_cal / "metricas_calibracion.csv").exists():
+
+            st.dataframe(
+                pd.read_csv(
+                    carpeta_cal / "metricas_calibracion.csv"
+                ),
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.image(
+                str(carpeta_cal / "curva_fiabilidad.png"),
+                use_column_width=True
+            )
+
+            st.caption(
+                "ECE: diferencia ponderada entre confianza y "
+                "proporción de aciertos. El Brier presentado "
+                "evalúa la corrección Top-1."
+            )
+
+        else:
+            st.info("Ejecute el script 16 de calibración.")
+
+        st.divider()
+        st.subheader("Incertidumbre estadística")
+
+        carpeta_inc = BASE / "salidas/17_incertidumbre"
+
+        if (carpeta_inc / "intervalos_confianza.csv").exists():
+
+            st.dataframe(
+                pd.read_csv(
+                    carpeta_inc / "intervalos_confianza.csv"
+                ),
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.image(
+                str(carpeta_inc / "intervalos_confianza.png"),
+                use_column_width=True
+            )
+
+            with st.expander("Comparaciones pareadas"):
+
+                st.dataframe(
+                    pd.read_csv(
+                        carpeta_inc / "diferencias_pareadas.csv"
+                    ),
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+            st.caption(
+                "Intervalos percentiles del 95% mediante "
+                "bootstrap agrupado por mina, con 2.000 réplicas. "
+                "No constituyen una validación externa."
+            )
+
+        else:
+            st.info("Ejecute el script 17 de incertidumbre.")
+
+        st.divider()
+        st.subheader("Trazabilidad del dataset")
+
+        carpeta_traza = BASE / "salidas/18_trazabilidad"
+
+        if (carpeta_traza / "resumen_trazabilidad.json").exists():
+
+            import json
+
+            trazabilidad = json.loads(
+                (carpeta_traza / "resumen_trazabilidad.json")
+                .read_text(encoding="utf-8")
+            )
+
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric(
+                "Registros originales",
+                f"{trazabilidad['registros_fuente']:,}"
+            )
+
+            col2.metric(
+                "Registros reconstruidos",
+                f"{trazabilidad['registros_reconstruidos']:,}"
+            )
+
+            col3.metric(
+                "Diferencias en celdas",
+                trazabilidad["diferencias_en_celdas_comunes"]
+            )
+
+            if trazabilidad["coincidencia_normalizada"]:
+
+                st.success(
+                    "Correspondencia de datos verificada "
+                    "después de la normalización."
+                )
+
+            else:
+                st.warning("Se detectaron diferencias en los datos.")
+
+            st.dataframe(
+                pd.read_csv(
+                    carpeta_traza / "registros_por_anio.csv"
+                ),
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.caption(
+                "La trazabilidad verifica la correspondencia "
+                "con la fuente histórica local. No garantiza "
+                "la ausencia de errores de notificación."
+            )
+
+        else:
+            st.info("Ejecute el script 18 de trazabilidad.")
+
         st.subheader("Evidencias del refinamiento")
 
         graficos = [
@@ -1079,6 +1211,6 @@ elif modulo == "Monitoreo del sistema":
 st.divider()
 
 st.caption(
-    "Cuidémonos_IA 2.1 | Prototipo académico UNAB | "
+    "Cuidémonos_IA 3.0 | Prototipo académico UNAB | "
     "MSHA 2022-2025 | Fernando Videla Maturana"
 )

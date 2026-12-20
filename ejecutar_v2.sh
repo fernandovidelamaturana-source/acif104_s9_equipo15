@@ -55,6 +55,19 @@ case "${1:-app}" in
         python Entregable/15_pruebas_frontend.py
         ;;
 
+
+    calibracion)
+        python Entregable/16_evaluacion_calibracion.py
+        ;;
+
+    incertidumbre)
+        python Entregable/17_incertidumbre_estadistica.py
+        ;;
+
+    trazabilidad)
+        python Entregable/18_trazabilidad_dataset.py
+        ;;
+
     verificar)
         python Entregable/10_pruebas_integracion.py
         python Entregable/14_monitoreo_avanzado.py
@@ -65,6 +78,7 @@ case "${1:-app}" in
         echo "Comandos disponibles:"
         echo "app test ml dl evaluar shap errores"
         echo "monitoreo frontend verificar"
+        echo "calibracion incertidumbre trazabilidad"
         exit 1
         ;;
 

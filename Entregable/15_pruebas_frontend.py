@@ -279,11 +279,33 @@ def comprobar_rendimiento():
         in subtitulos
     )
 
-    assert len(app.dataframe) >= 4
+
+    nuevos_subtitulos = [
+        "Calibración de los modelos",
+        "Incertidumbre estadística",
+        "Trazabilidad del dataset"
+    ]
+
+    for subtitulo in nuevos_subtitulos:
+        assert subtitulo in subtitulos
+
+    columnas_presentes = set()
+
+    for tabla in app.dataframe:
+        columnas_presentes.update(tabla.value.columns)
+
+    assert "ece_10" in columnas_presentes
+    assert "ic95_inferior" in columnas_presentes
+    assert "ic95_superior" in columnas_presentes
+    assert "diferencia" in columnas_presentes
+    assert "registros" in columnas_presentes
+
+    assert len(app.dataframe) >= 8
+
 
     return (
         "Metricas VAL, TEST retrospectivo "
-        "y analisis de errores visualizados"
+        "calibracion, incertidumbre y trazabilidad visualizadas"
     )
 
 
@@ -408,7 +430,7 @@ aprobadas = int(
 fallidas = len(df) - aprobadas
 
 resumen = {
-    "version": "2.1",
+    "version": "3.0",
     "herramienta": "Streamlit AppTest",
     "total_pruebas": len(df),
     "aprobadas": aprobadas,

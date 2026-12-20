@@ -1,0 +1,31 @@
+{
+  "alcance": "Descriptivo retrospectivo, sin validacion externa independiente",
+  "ajuste_modelos": false,
+  "seleccion_modelos_con_test": false,
+  "resultados": [
+    {
+      "modelo": "ml_original",
+      "n": 3614,
+      "accuracy": 0.7581627006087438,
+      "confianza_media": 0.7271216798674824,
+      "ece_10": 0.03232152509047372,
+      "brier_binario_top1": 0.15736438618551743
+    },
+    {
+      "modelo": "ml_refinado",
+      "n": 3614,
+      "accuracy": 0.7584394023242944,
+      "confianza_media": 0.7420086389291644,
+      "ece_10": 0.02424230646651912,
+      "brier_binario_top1": 0.1576463836062465
+    },
+    {
+      "modelo": "dl_refinado",
+      "n": 3614,
+      "accuracy": 0.7562257885998893,
+      "confianza_media": 0.7477534065910348,
+      "ece_10": 0.022527495522966224,
+      "brier_binario_top1": 0.15691464660886917
+    }
+  ]
+}

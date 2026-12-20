@@ -89,6 +89,21 @@ nuevos ni concurrencia de multiples usuarios.
 Las pruebas visuales del frontend complementan
 las pruebas automaticas del backend.
 
+## Evaluacion de calibracion
+
+Pruebas unitarias:
+
+    .venv/bin/python -m unittest Entregable/tests/test_16_evaluacion_calibracion.py
+
+Ejecucion del analisis:
+
+    .venv/bin/python Entregable/16_evaluacion_calibracion.py
+
+El analisis valida las columnas, rangos, identificadores
+y etiquetas de los CSV de predicciones preexistentes.
+TEST 2025 es retrospectivo y no constituye validacion
+externa independiente.
+
 ## Verificacion de reproducibilidad desde GitHub
 
 Fecha: 5 de diciembre de 2026.

@@ -1,0 +1,16 @@
+{
+  "registros_fuente": 275799,
+  "registros_reconstruidos": 15061,
+  "registros_curados": 15061,
+  "variables": 41,
+  "registros_comunes": 15061,
+  "registros_faltantes": 0,
+  "registros_adicionales": 0,
+  "celdas_comparadas_incluido_identificador": 617501,
+  "diferencias_en_celdas_comunes": 0,
+  "sha256_fuente": "02ea057580a7d983eb9db992e060c8be1c107870866d3448a2751052c585fbf2",
+  "sha256_csv_curado": "3d58e8229c1fa7b17090a4dd71b668f1dea93e6445bc9d2ce6e7fbec7e8d16f6",
+  "normalizacion": "Espacios externos y codigos ? / NO VALUE FOUND",
+  "coincidencia_normalizada": true,
+  "archivos_originales_modificados": false
+}

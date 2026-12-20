@@ -1,0 +1,8 @@
+{
+  "registros": 3614,
+  "minas": 1562,
+  "replicas": 2000,
+  "semilla": 42,
+  "metodo": "Bootstrap percentil agrupado por mina",
+  "alcance": "Evaluacion retrospectiva. Sin validacion externa ni seleccion de modelos."
+}
